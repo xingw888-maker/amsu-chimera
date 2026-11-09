@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AMSU Chimera · 可信的多信号地球观测嵌合体</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="logo">⛓️🧬</span>
+    <div>
+      <h1>AMSU Chimera</h1>
+      <p class="tag">可信的多信号地球观测嵌合体 · <em>Frankenstein 赛道</em></p>
+    </div>
+  </div>
+  <div class="pitch" id="narrative">正在缝合嵌合体…</div>
+</header>
+
+<main>
+  <section class="limbs" id="limbs"></section>
+
+  <section class="registry">
+    <h2>诚实登记簿 <small>系统主动展示自己的不确定与红线，而不是藏起来</small></h2>
+    <div class="reg-grid" id="registry"></div>
+  </section>
+</main>
+
+<!-- Evidence drawer -->
+<aside class="drawer" id="drawer">
+  <button class="close" onclick="closeDrawer()">×</button>
+  <h3 id="drawer-title">证据抽屉</h3>
+  <div id="drawer-body"></div>
+</aside>
+<div class="backdrop" id="backdrop" onclick="closeDrawer()"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

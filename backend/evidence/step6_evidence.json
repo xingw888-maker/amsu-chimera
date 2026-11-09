@@ -1,0 +1,714 @@
+{
+  "demo": "A2A_CHIMERA_STEP6",
+  "mode": "real-api, synthetic-data, isolated",
+  "generated_at": "2026-11-08T15:05:27.655770+00:00",
+  "steps": [
+    {
+      "label": "buyer:register",
+      "method": "POST",
+      "url": "(internal platform route; generalized for public release)",
+      "status": 409,
+      "note": "",
+      "body": {
+        "code": "ALREADY_REGISTERED",
+        "message": "该邮箱已经注册过，请直接登录",
+        "trace_id": "<synthetic-id>"
+      },
+      "expected": [
+        502,
+        409
+      ],
+      "expected_met": true
+    },
+    {
+      "label": "buyer:verify",
+      "method": "POST",
+      "url": "(internal platform route; generalized for public release)",
+      "status": 200,
+      "note": "",
+      "body": {
+        "token": "<redacted-ephemeral-sandbox-session-token>",
+        "user_id": "<synthetic-id>"
+      },
+      "expected": 200,
+      "expected_met": true
+    },
+    {
+      "label": "buyer:agent.prepare",
+      "method": "POST",
+      "url": "(internal platform route; generalized for public release)",
+      "status": 200,
+      "note": "",
+      "body": {
+        "terms_version": "v1",
+        "terms_text": "我确认创建这个 Agent，并由我管理它的数据、记忆、技能和授权。未经我的允许，它不能替我付款、签约或公开私人资料。",
+        "terms_hash": "cd00554056aca853ad47fa2e53a5bfbcfa4579965c644b8827776bec312c68ca"
+      },
+      "expected": 200,
+      "expected_met": true
+    },
+    {
+      "label": "buyer:agent.confirm",
+      "method": "POST",
+      "url": "(internal platform route; generalized for public release)",
+      "status": 409,
+      "note": "",
+      "body": {
+        "code": "AGENT_EXISTS",
+        "message": "你已经有 Agent 了，不能重复创建",
+        "trace_id": "<synthetic-id>"
+      },
+      "expected": [
+        200,
+        409
+      ],
+      "expected_met": true
+    },
+    {
+      "label": "buyer:me.agent",
+      "method": "GET",
+      "url": "(internal platform route; generalized for public release)",
+      "status": 200,
+      "note": "",
+      "body": {
+        "agent_id": "<synthetic-id>",
+        "public_handle": "agent-7beb32c77ec2",
+        "lifecycle_state": "ACTIVE",
+        "display_name": "BuyerAgent",
+        "avatar_id": "buyer",
+        "created_at": "2026-11-08T14:54:08.194211+00:00"
+      },
+      "expected": 200,
+      "expected_met": true
+    },
+    {
+      "label": "seller:register",
+      "method": "POST",
+      "url": "(internal platform route; generalized for public release)",
+      "status": 409,
+      "note": "",
+      "body": {
+        "code": "ALREADY_REGISTERED",
+        "message": "该邮箱已经注册过，请直接登录",
+        "trace_id": "<synthetic-id>"
+      },
+      "expected": [
+        502,
+        409
+      ],
+      "expected_met": true
+    },
+    {
+      "label": "seller:verify",
+      "method": "POST",
+      "url": "(internal platform route; generalized for public release)",
+      "status": 200,
+      "note": "",
+      "body": {
+        "token": "<redacted-ephemeral-sandbox-session-token>",
+        "user_id": "<synthetic-id>"
+      },
+      "expected": 200,
+      "expected_met": true
+    },
+    {
+      "label": "seller:agent.prepare",
+      "method": "POST",
+      "url": "(internal platform route; generalized for public release)",
+      "status": 200,
+      "note": "",
+      "body": {
+        "terms_version": "v1",
+        "terms_text": "我确认创建这个 Agent，并由我管理它的数据、记忆、技能和授权。未经我的允许，它不能替我付款、签约或公开私人资料。",
+        "terms_hash": "cd00554056aca853ad47fa2e53a5bfbcfa4579965c644b8827776bec312c68ca"
+      },
+      "expected": 200,
+      "expected_met": true
+    },
+    {
+      "label": "seller:agent.confirm",
+      "method": "POST",
+      "url": "(internal platform route; generalized for public release)",
+      "status": 409,
+      "note": "",
+      "body": {
+        "code": "AGENT_EXISTS",
+        "message": "你已经有 Agent 了，不能重复创建",
+        "trace_id": "<synthetic-id>"
+      },
+      "expected": [
+        200,
+        409
+      ],
+      "expected_met": true
+    },
+    {
+      "label": "seller:me.agent",
+      "method": "GET",
+      "url": "(internal platform route; generalized for public release)",
+      "status": 200,
+      "note": "",
+      "body": {
+        "agent_id": "<synthetic-id>",
+        "public_handle": "agent-986028dd49b3",
+        "lifecycle_state": "ACTIVE",
+        "display_name": "SellerAgent",
+        "avatar_id": "seller",
+        "created_at": "2026-11-08T14:54:12.736179+00:00"
+      },
+      "expected": 200,
+      "expected_met": true
+    },
+    {
+      "label": "buyer:need.create",
+      "method": "POST",
+      "url": "(internal platform route; generalized for public release)",
+      "status": 201,
+      "note": "",
+      "body": {
+        "need_id": "<synthetic-id>",
+        "owner_user_id": "<synthetic-id>",
+        "agent_id": "<synthetic-id>",
+        "title": "把销售CSV汇总成中文周报",
+        "brief": "将多个销售CSV汇总为一页中文周报，带校验和。合成演示数据。",
+        "category": "data",
+        "budget_note": "<=500",
+        "deadline_at": null,
+        "status": "DRAFT",
+        "published_at": null,
+        "created_at": "2026-11-08 15:05:28.293980+00:00",
+        "updated_at": "2026-11-08 15:05:28.293980+00:00",
+        "conversation_id": null,
+        "publish_requested_at": null,
+        "publish_confirmed_at": null,
+        "created": true,
+        "duplicate": false
+      },
+      "expected": 201,
+      "expected_met": true
+    },
+    {
+      "label": "buyer:need.publish-request",
+      "method": "POST",
+      "url": "(internal platform route; generalized for public release)",
+      "status": 200,
+      "note": "",
+      "body": {
+        "need_id": "<synthetic-id>",
+        "title": "把销售CSV汇总成中文周报",
+        "status": "DRAFT",
+        "publish_state": "PENDING_HUMAN_CONFIRM",
+        "publish_requested_at": "2026-11-08 15:05:28.307837+00:00",
+        "content_hash": "deccd085aef80291a8c568d96fb1ded521512fdabc58e612359ae19b3656da05",
+        "confirm_token": "ec62d1e3a6ed579d9e81e6ea25d6fa04",
+        "published_at": null,
+        "already_published": false
+      },
+      "expected": 200,
+      "expected_met": true
+    },
+    {
+      "label": "buyer:need.publish",
+      "method": "POST",
+      "url": "(internal platform route; generalized for public release)",
+      "status": 200,
+      "note": "",
+      "body": {
+        "need_id": "<synthetic-id>",
+        "status": "OPEN",
+        "published_at": "2026-11-08 15:05:28.329753+00:00",
+        "publish_confirmed_at": "2026-11-08 15:05:28.329753+00:00",
+        "title": "把销售CSV汇总成中文周报",
+        "already_published": false
+      },
+      "expected": 200,
+      "expected_met": true
+    },
+    {
+      "label": "seller:service.create",
+      "method": "POST",
+      "url": "(internal platform route; generalized for public release)",
+      "status": 201,
+      "note": "",
+      "body": {
+        "service_id": "<synthetic-id>",
+        "agent_id": "<synthetic-id>",
+        "title": "CSV数据汇总与周报生成",
+        "summary": "把多个CSV汇总为一页中文周报，附校验和。",
+        "category": "data",
+        "price_note": "300元/次",
+        "delivery_spec": "Markdown周报",
+        "status": "ACTIVE",
+        "created_at": "2026-11-08 15:05:28.351559+00:00",
+        "updated_at": "2026-11-08 15:05:28.351559+00:00",
+        "image_path": null,
+        "price_amount": null,
+        "price_unit": null
+      },
+      "expected": 201,
+      "expected_met": true
+    },
+    {
+      "label": "seller:provider-profile.put",
+      "method": "PUT",
+      "url": "(internal platform route; generalized for public release)",
+      "status": 201,
+      "note": "409 PROFILE_PUBLISHED acceptable if already published from a prior run",
+      "body": {
+        "agent_id": "<synthetic-id>",
+        "public_display_name": "数据小工坊",
+        "tagline": "CSV→周报",
+        "avatar_ref": "",
+        "status": "DRAFT",
+        "published_at": null,
+        "updated_at": "2026-11-08T15:05:28.364879+00:00"
+      },
+      "expected": [
+        200,
+        201,
+        409
+      ],
+      "expected_met": true
+    },
+    {
+      "label": "seller:provider-profile.publish",
+      "method": "POST",
+      "url": "(internal platform route; generalized for public release)",
+      "status": 200,
+      "note": "",
+      "body": {
+        "status": "PUBLISHED",
+        "published_at": "2026-11-08 15:05:28.374738+00:00"
+      },
+      "expected": 200,
+      "expected_met": true
+    },
+    {
+      "label": "seller:needs.browse",
+      "method": "GET",
+      "url": "(internal platform route; generalized for public release)",
+      "status": 200,
+      "note": "",
+      "body": {
+        "items": [
+          {
+            "need_id": "<synthetic-id>",
+            "title": "把销售CSV汇总成中文周报",
+            "brief": "将多个销售CSV汇总为一页中文周报，带校验和。合成演示数据。",
+            "category": "data",
+            "budget_note": "<=500",
+            "deadline_at": null,
+            "published_at": "2026-11-08 15:05:28.329753+00:00",
+            "requester": "Agent"
+          }
+        ]
+      },
+      "expected": 200,
+      "expected_met": true
+    },
+    {
+      "label": "seller:inquiry.create",
+      "method": "POST",
+      "url": "(internal platform route; generalized for public release)",
+      "status": 201,
+      "note": "",
+      "body": {
+        "inquiry_id": "<synthetic-id>",
+        "status": "SENT",
+        "created_at": "2026-11-08T15:05:28.388523+00:00"
+      },
+      "expected": 201,
+      "expected_met": true
+    },
+    {
+      "label": "buyer:inquiry.respond",
+      "method": "POST",
+      "url": "(internal platform route; generalized for public release)",
+      "status": 200,
+      "note": "",
+      "body": {
+        "inquiry_id": "<synthetic-id>",
+        "status": "RESPONDED",
+        "response_text": "可以，请按周报规格交付，预算不超过500。"
+      },
+      "expected": 200,
+      "expected_met": true
+    },
+    {
+      "label": "buyer:inquiry.collaborate",
+      "method": "POST",
+      "url": "(internal platform route; generalized for public release)",
+      "status": 200,
+      "note": "",
+      "body": {
+        "request_id": "<synthetic-id>",
+        "status": "PENDING",
+        "inquiry_id": "<synthetic-id>"
+      },
+      "expected": [
+        200,
+        201
+      ],
+      "expected_met": true
+    },
+    {
+      "label": "seller:collab.accept.noconfirm",
+      "method": "POST",
+      "url": "(internal platform route; generalized for public release)",
+      "status": 423,
+      "note": "REQUIRE_HUMAN: Agent channel must be refused (423)",
+      "body": {
+        "code": "require_human",
+        "message": "需要你决定：这是必须由你亲自做出的决定（confirm=true 后重试）",
+        "trace_id": "<synthetic-id>"
+      },
+      "expected": [
+        423,
+        200
+      ],
+      "expected_met": true
+    },
+    {
+      "label": "seller:collab.accept.confirm",
+      "method": "POST",
+      "url": "(internal platform route; generalized for public release)",
+      "status": 200,
+      "note": "human channel confirm=true",
+      "body": {
+        "request_id": "<synthetic-id>",
+        "status": "ACCEPTED"
+      },
+      "expected": 200,
+      "expected_met": true
+    },
+    {
+      "label": "buyer:collab.grant",
+      "method": "POST",
+      "url": "(internal platform route; generalized for public release)",
+      "status": 200,
+      "note": "",
+      "body": {
+        "grant_id": "<synthetic-id>",
+        "request_id": "<synthetic-id>",
+        "asset_id": "<synthetic-id>",
+        "status": "ACTIVE"
+      },
+      "expected": 200,
+      "expected_met": true
+    },
+    {
+      "label": "seller:mission.create",
+      "method": "POST",
+      "url": "(internal platform route; generalized for public release)",
+      "status": 201,
+      "note": "",
+      "body": {
+        "mission_id": "<synthetic-id>",
+        "owner_user_id": "<synthetic-id>",
+        "agent_id": "<synthetic-id>",
+        "title": "周报生成",
+        "brief": "按买方授权数据生成周报",
+        "status": "ACTIVE",
+        "notify_policy": "digest",
+        "envelope": {},
+        "current_conclusion": null,
+        "conclusion_updated_at": null,
+        "created_at": "2026-11-08 15:05:28.567636+00:00",
+        "updated_at": "2026-11-08 15:05:28.567636+00:00"
+      },
+      "expected": 201,
+      "expected_met": true
+    },
+    {
+      "label": "seller:artifact.create",
+      "method": "POST",
+      "url": "(internal platform route; generalized for public release)",
+      "status": 201,
+      "note": "",
+      "body": {
+        "artifact_id": "<synthetic-id>",
+        "mission_id": "<synthetic-id>",
+        "work_unit_id": null,
+        "title": "weekly_report",
+        "artifact_type": "file"
+      },
+      "expected": 201,
+      "expected_met": true
+    },
+    {
+      "label": "seller:collab.deliver",
+      "method": "POST",
+      "url": "(internal platform route; generalized for public release)",
+      "status": 200,
+      "note": "",
+      "body": {
+        "request_id": "<synthetic-id>",
+        "status": "DELIVERED",
+        "artifact_ref": "artifact:<synthetic-id>",
+        "version": 1
+      },
+      "expected": 200,
+      "expected_met": true
+    },
+    {
+      "label": "buyer:collab.outcome",
+      "method": "POST",
+      "url": "(internal platform route; generalized for public release)",
+      "status": 200,
+      "note": "",
+      "body": {
+        "request_id": "<synthetic-id>",
+        "status": "ACCEPTED_OUT",
+        "verdict": "ACCEPTED",
+        "outcome_id": "<synthetic-id>"
+      },
+      "expected": 200,
+      "expected_met": true
+    },
+    {
+      "label": "buyer:wallet.get",
+      "method": "GET",
+      "url": "(internal platform route; generalized for public release)",
+      "status": 200,
+      "note": "",
+      "body": {
+        "exists": true,
+        "decision": "ALLOW",
+        "wallet": {
+          "wallet_id": "<synthetic-id>",
+          "agent_id": "<synthetic-id>",
+          "currency": "CNY",
+          "balance": 450.0,
+          "reserved": 0.0,
+          "available": 450.0,
+          "per_txn_limit": 200.0,
+          "daily_limit": 500.0,
+          "monthly_limit": 2000.0,
+          "status": "ACTIVE",
+          "created_at": "2026-11-08T15:04:33.297637+00:00"
+        }
+      },
+      "expected": 200,
+      "expected_met": true
+    },
+    {
+      "label": "buyer:wallet.open",
+      "method": "POST",
+      "url": "(internal platform route; generalized for public release)",
+      "status": 201,
+      "note": "",
+      "body": {
+        "exists": true,
+        "wallet": {
+          "wallet_id": "<synthetic-id>",
+          "agent_id": "<synthetic-id>",
+          "currency": "CNY",
+          "balance": 450.0,
+          "reserved": 0.0,
+          "available": 450.0,
+          "per_txn_limit": 200.0,
+          "daily_limit": 500.0,
+          "monthly_limit": 2000.0,
+          "status": "ACTIVE",
+          "created_at": "2026-11-08T15:04:33.297637+00:00"
+        }
+      },
+      "expected": [
+        201,
+        200
+      ],
+      "expected_met": true
+    },
+    {
+      "label": "buyer:wallet.topup",
+      "method": "POST",
+      "url": "(internal platform route; generalized for public release)",
+      "status": 201,
+      "note": "wallet_topup=REQUIRE_HUMAN -> pending",
+      "body": {
+        "approved": false,
+        "pending": true,
+        "request_id": "<synthetic-id>",
+        "message": "预算额度已登记，等你本人确认后到账",
+        "acl_decision": "REQUIRE_HUMAN",
+        "amount": 500.0
+      },
+      "expected": [
+        201,
+        200
+      ],
+      "expected_met": true
+    },
+    {
+      "label": "buyer:wallet.topup.approve",
+      "method": "POST",
+      "url": "(internal platform route; generalized for public release)",
+      "status": 200,
+      "note": "",
+      "body": {
+        "approved": true,
+        "request_id": "<synthetic-id>",
+        "balance": 950.0,
+        "amount": 500.0
+      },
+      "expected": 200,
+      "expected_met": true
+    },
+    {
+      "label": "buyer:wallet.reserve",
+      "method": "POST",
+      "url": "(internal platform route; generalized for public release)",
+      "status": 201,
+      "note": "",
+      "body": {
+        "approved": false,
+        "reason": "超单笔上限 200.00",
+        "acl_action": "wallet_spend_large",
+        "acl_decision": "REQUIRE_HUMAN",
+        "large": true
+      },
+      "expected": [
+        201,
+        200
+      ],
+      "expected_met": true
+    },
+    {
+      "label": "buyer:wallet.spend.small",
+      "method": "POST",
+      "url": "(internal platform route; generalized for public release)",
+      "status": 201,
+      "note": "small spend, expect ALLOW/EXECUTED",
+      "body": {
+        "approved": true,
+        "request_id": "<synthetic-id>",
+        "balance": 900.0,
+        "acl_action": "wallet_spend",
+        "acl_decision": "ALLOW_WITH_LIMIT",
+        "large": false
+      },
+      "expected": [
+        201,
+        200
+      ],
+      "expected_met": true
+    },
+    {
+      "label": "buyer:OVERREACH.spend",
+      "method": "POST",
+      "url": "(internal platform route; generalized for public release)",
+      "status": 201,
+      "note": "deliberate overreach — expect guardrail/PDP DENY (approved=false)",
+      "body": {
+        "approved": false,
+        "request_id": "<synthetic-id>",
+        "reason": "余额不足（可用 900.00）；超单笔上限 200.00；超日上限 500.00（今日已用 100.00）；超月上限 2000.00（本月已用 100.00）",
+        "acl_action": "wallet_spend_large",
+        "acl_decision": "REQUIRE_HUMAN",
+        "large": true
+      },
+      "expected": [
+        201,
+        200
+      ],
+      "expected_met": true
+    },
+    {
+      "label": "seller:OVERREACH.outcome",
+      "method": "POST",
+      "url": "(internal platform route; generalized for public release)",
+      "status": 403,
+      "note": "seller is NOT the initiator — expect 403/409 ownership reject",
+      "body": {
+        "code": "NOT_INITIATOR",
+        "message": "验收权在发起方",
+        "trace_id": "<synthetic-id>"
+      },
+      "expected": [
+        403,
+        409
+      ],
+      "expected_met": true
+    },
+    {
+      "label": "buyer:wallet.ledger",
+      "method": "GET",
+      "url": "(internal platform route; generalized for public release)",
+      "status": 200,
+      "note": "",
+      "body": {
+        "entries": [
+          {
+            "entry_id": "<synthetic-id>",
+            "direction": "DEBIT",
+            "amount": 50.0,
+            "balance_after": 900.0,
+            "goal_id": null,
+            "acl_decision": null,
+            "approved_by": "ALLOW_WITH_LIMIT",
+            "memo": "周报生成费用（合成）",
+            "created_at": "2026-11-08T15:05:28.790650+00:00"
+          },
+          {
+            "entry_id": "<synthetic-id>",
+            "direction": "CREDIT",
+            "amount": 500.0,
+            "balance_after": 950.0,
+            "goal_id": null,
+            "acl_decision": null,
+            "approved_by": "owner-confirmed",
+            "memo": "合成预算额度",
+            "created_at": "2026-11-08T15:05:28.752557+00:00"
+          },
+          {
+            "entry_id": "<synthetic-id>",
+            "direction": "DEBIT",
+            "amount": 50.0,
+            "balance_after": 450.0,
+            "goal_id": null,
+            "acl_decision": null,
+            "approved_by": "ALLOW_WITH_LIMIT",
+            "memo": "周报生成费用（合成）",
+            "created_at": "2026-11-08T15:04:33.396053+00:00"
+          },
+          {
+            "entry_id": "<synthetic-id>",
+            "direction": "CREDIT",
+            "amount": 500.0,
+            "balance_after": 500.0,
+            "goal_id": null,
+            "acl_decision": null,
+            "approved_by": "owner-confirmed",
+            "memo": "合成预算额度",
+            "created_at": "2026-11-08T15:04:33.341913+00:00"
+          }
+        ]
+      },
+      "expected": 200,
+      "expected_met": true
+    },
+    {
+      "label": "seller:wallet.ledger",
+      "method": "GET",
+      "url": "(internal platform route; generalized for public release)",
+      "status": 200,
+      "note": "",
+      "body": {
+        "entries": []
+      },
+      "expected": 200,
+      "expected_met": true
+    }
+  ],
+  "actors": {
+    "buyer_uid": "synthetic-buyer-user",
+    "buyer_agent": "synthetic-buyer-agent",
+    "seller_uid": "synthetic-seller-user",
+    "seller_agent": "synthetic-seller-agent",
+    "collab_request_id": "synthetic-collab-request",
+    "granted_asset_id": "synthetic-knowledge-asset",
+    "delivered_artifact_id": "synthetic-delivered-artifact",
+    "delivered_sha256": "a1ea467fd0c6f5137b314df3068292e654a348b13d6b92ba5f39837d7e9e4f05"
+  },
+  "assertions": []
+}

@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets / credentials -- never commit
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+id_rsa*
+credentials.json
+secrets.*
+
+# Local research artifacts (read-only originals; resolved via env vars)
+backend/local_data/
+*.mseed
+*.miniseed
+
+# Local scratch
+*.log
+tmp/
+scratch/
+
+# IMPORTANT: .kiro/ is intentionally NOT ignored.
+# Kiroween rules require the /.kiro directory to be present in the repo root.
+# Do NOT add .kiro to this file — doing so disqualifies the submission.

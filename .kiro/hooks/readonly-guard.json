@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Read-only artifact guard",
+      "trigger": "PreToolUse",
+      "matcher": "fs_write|str_replace|fs_append",
+      "action": {
+        "type": "agent",
+        "prompt": "Before writing, confirm the target path is NOT inside any read-only research artifact location (the configured raw-waveform directory resolved from the AMSU_R05_* environment variables, any *.mseed file, or any R05_*STATE*.json / R05_PROBE_QA_*.json). The Chimera project must only ever READ those. If a write targets them, refuse and explain."
+      }
+    }
+  ]
+}
