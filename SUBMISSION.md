@@ -63,5 +63,6 @@ orchestrator，把每条数据源当独立只读 agent 调度后缝合成单一�
 python, obspy, miniseed, html, css, javascript, kiro, a2a-platform, postgresql, iflytek-spark
 
 ## Try it out
-- GitHub: （你推完公开仓库后填链接）
+- GitHub: https://github.com/xingw888-maker/amsu-chimera
+- Demo video: https://youtu.be/QtfOXXE7WgE
 - 运行：`python -E backend/app.py` → http://127.0.0.1:8099
