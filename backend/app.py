@@ -28,10 +28,23 @@ def build_chimera() -> dict:
 
     # A tiny deterministic "narrator". It only restates verified facts --
     # never invents or upgrades a verdict.
-    verified = sum(
-        1 for w in seismic["windows"] if w.get("sha_verified") is True
-    )
-    total = sum(1 for w in seismic["windows"] if w.get("available"))
+    avail = [w for w in seismic["windows"] if w.get("available")]
+    total = len(avail)
+    verified = sum(1 for w in avail if w.get("sha_verified") is True)
+    zero_gap = total > 0 and all(w.get("obspy_gaps") == 0 for w in avail)
+    if total == 0:
+        # No waveform originals on this machine: say so, claim nothing.
+        seismic_line = "地震肢：本机没有波形原件，SHA 校验和缺口核验未运行（如实标注，不编造）。"
+    elif verified < total:
+        seismic_line = (
+            f"地震肢：{verified}/{total} 个波形窗 SHA 校验一致"
+            "（缺冻结 QA 记录或有不一致，见证据抽屉，不宣称通过）。"
+        )
+    else:
+        seismic_line = (
+            f"地震肢：{verified}/{total} 个波形窗 SHA 校验一致"
+            + ("，ObsPy 交叉核验零缺口。" if zero_gap else "；ObsPy 缺口数见证据抽屉。")
+        )
     a2a_ev = a2a.get("evidence", {})
     a2a_line = ""
     if a2a_ev.get("available"):
@@ -41,8 +54,7 @@ def build_chimera() -> dict:
             f"当场拒绝（423/403/approved=false），讯飞只复述已验证事实。"
         )
     narrative = (
-        f"嵌合体已缝合 {4} 条异构肢体。地震肢：{verified}/{total} 个波形窗 "
-        f"SHA 校验一致，ObsPy 交叉核验零缺口。气候肢：G8 的 M2/M1={climate['headline']['value']} "
+        f"嵌合体已缝合 {4} 条异构肢体。{seismic_line}气候肢：G8 的 M2/M1={climate['headline']['value']} "
         f"判定『{climate['headline']['verdict']}』，但系统主动声明这是低功效、非严格事前、"
         f"非预警。账本肢：全程防篡改、失败也计数。{a2a_line}"
         f"——这是一个敢说『我还不知道』、也敢当场说『不』的系统。"

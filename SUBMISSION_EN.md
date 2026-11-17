@@ -73,9 +73,11 @@ SHA256/size verification.
 
 ## Challenges
 The hardest tension wasn't technical — it was **resisting the temptation to make
-the conclusions look prettier than the data supports.** We enforced this
-mechanically: a steering red line plus a read-only guard hook ensure every number
-in the UI stays within its source's exact wording.
+the conclusions look prettier than the data supports.** We wrote the rule into a
+steering file and kept the UI numbers as verbatim copies of the frozen records,
+shown with their original status labels ("reproduced", "inconclusive", "NO_GO").
+On a machine without the waveform originals, the seismic card says "not verified
+here" instead of repeating a pass.
 
 ## Accomplishments
 Two pieces of hard, non-fabricated evidence:

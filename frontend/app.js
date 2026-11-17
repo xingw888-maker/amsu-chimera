@@ -43,7 +43,7 @@ function renderLimbs() {
   el.appendChild(card(`
     <h2>${esc(seismic.title)}</h2>
     <div class="tech">${esc(seismic.tech)}<br>${esc(seismic.station)}</div>
-    <span class="badge b-pass">${esc(seismic.status)}</span>
+    <span class="badge ${seismic.status === 'PROBE_TECH_PASS' ? 'b-pass' : (seismic.status === 'SHA_MISMATCH' ? 'b-stop' : 'b-hold')}">${esc(seismic.status)}</span>
     ${winsHtml}
     <div class="notes">⚠ ${esc(seismic.honest_note)}</div>
     <button class="evbtn" onclick="openDrawer('seismic')">🔍 证据抽屉</button>

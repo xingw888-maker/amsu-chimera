@@ -1,5 +1,8 @@
 # Tasks — Chimera Stitch
 
+> 说明：本 spec 在后端和前端第一版能跑通之后补写，用来固定设计和验收标准。
+> 第 4 条肢体（A2A 经济肢，读取 `backend/evidence/` 里的真实调用记录）是之后新增的，未写入本 spec。
+
 - [x] 1. 搭后端骨架（config / 只读路径）
   - 建 config.py，集中所有只读数据路径
   - _需求: 1.1, 4.1_

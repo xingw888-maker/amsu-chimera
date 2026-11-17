@@ -101,6 +101,25 @@ def seismic_limb() -> dict:
 
         result["windows"].append(w)
 
+    avail = [w for w in result["windows"] if w.get("available")]
+    if not avail:
+        # Nothing was checked on this machine, so do not display a pass.
+        result["status"] = "NOT_VERIFIED_HERE"
+        result["honest_note"] = (
+            "本机没有波形原件，SHA 校验和缺口核验未运行，这里不重复宣称原 QA 结论。"
+            "单站 4 天样本，不构成预警能力。"
+        )
+    elif any(w.get("sha_verified") is False for w in avail):
+        result["status"] = "SHA_MISMATCH"
+        result["honest_note"] = "至少一个波形窗的实时 SHA 与冻结 QA 不一致，见证据抽屉。"
+    elif not all(w.get("sha_verified") is True for w in avail):
+        # Waveforms present but the frozen QA record is missing: cannot compare.
+        result["status"] = "NOT_VERIFIED_HERE"
+        result["honest_note"] = (
+            "本机有波形原件，但没有冻结的 QA 记录，无法比对 SHA，这里不重复宣称原 QA 结论。"
+            "单站 4 天样本，不构成预警能力。"
+        )
+
     return result
 
 
