@@ -59,7 +59,7 @@ python backend/app.py             # 启动本地服务 http://127.0.0.1:8099
 
 ## 演示视频
 
-- YouTube：https://youtu.be/zj8nH8-e7Wo
+- YouTube：https://youtu.be/m7s0dw72fpk
 
 ## A2A 经济肢的证据来源
 
