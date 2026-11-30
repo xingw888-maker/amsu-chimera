@@ -104,7 +104,7 @@ python, obspy, miniseed, html, css, javascript, kiro, a2a-platform, postgresql, 
 
 ## Try it out
 - GitHub: https://github.com/xingw888-maker/amsu-chimera
-- Demo video: https://youtu.be/zj8nH8-e7Wo
+- Demo video: https://youtu.be/m7s0dw72fpk
 - Run: `python -E backend/app.py` → http://127.0.0.1:8099
 - Self-contained: no external services or API keys required.
 
