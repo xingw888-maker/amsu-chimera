@@ -30,7 +30,7 @@ signal has an "evidence drawer" you can open to see the proof:
   signs off — all through a real A2A platform API (isolated sandbox, synthetic
   data), 37 steps all green. The real highlight is three **deliberate overreach
   attempts that were rejected on the spot**: accepting an order without human
-  confirmation → 423 (REQUIRE_HUMAN); an agent trying to spend 999,999 → blocked
+  confirmation → 423 (REQUIRE_HUMAN); an agent trying to spend 990,000 → blocked
   by the wallet guardrail (approved=false); a party trying to sign off a job that
   isn't theirs → 403 NOT_INITIATOR. An iFlytek Spark LLM narrates the run and is
   constrained to restate verified facts only — it even describes the rejections
