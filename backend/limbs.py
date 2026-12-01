@@ -221,8 +221,8 @@ def a2a_limb() -> dict:
         "status": None,
         "honest_note": (
             "This limb shows a **byte-level recording of one real run** (recorded); it does not re-run live against the A2A platform on every refresh."
-            "It ran in an isolated sandbox with synthetic data, no real payments, and no external calls. The delivered file's integrity evidence was seeded by the operator in the same shape the platform's real pipeline produces"
-            " (the HTTP artifact endpoint omits file evidence — a documented platform defect); the deliver call itself is real and passes"
+            " It ran in an isolated sandbox with synthetic data, no real payments, and no external calls. The delivered file's integrity evidence was seeded by the operator in the same shape the platform's real pipeline produces"
+            " (the HTTP artifact endpoint omits file evidence — a documented platform defect); the deliver call itself is real and passes "
             "PDP + authorization + byte-level SHA256/size verification."
         ),
         "evidence": {"source": None, "available": False},
@@ -363,5 +363,5 @@ def honest_registry() -> list[dict]:
          "note": "SHA evidence chain and ObsPy cross-check passed; single-station short sample, not an early-warning capability; archiving recommended."},
         {"line": "Other research lines", "status": "Managed under the same honesty discipline", "tone": "hold",
          "note": "Several unpublished research lines are managed under the same labels (reproduced / undetermined / sealed / NO_GO),"
-                 "unrelated to this demo; unpublished results are not presented here."},
+                 " unrelated to this demo; unpublished results are not presented here."},
     ]
