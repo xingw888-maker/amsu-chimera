@@ -54,9 +54,9 @@ def build_chimera() -> dict:
             f" (423/403/approved=false); iFlytek restates verified facts only."
         )
     narrative = (
-        f"The chimera stitches {4} heterogeneous limbs. {seismic_line}Climate limb: G8's M2/M1={climate['headline']['value']} "
+        f"The chimera stitches {4} heterogeneous limbs. {seismic_line} Climate limb: G8's M2/M1={climate['headline']['value']} "
         f"judged '{climate['headline']['verdict']}', but the system itself declares this low-power, not strictly ex-ante,"
-        f"and not an early warning. Ledger limb: tamper-evident throughout; failures count too. {a2a_line}"
+        f" and not an early warning. Ledger limb: tamper-evident throughout; failures count too. {a2a_line}"
         f" — a system that dares to say 'I don't know yet' and to say 'no' on the spot."
     )
 

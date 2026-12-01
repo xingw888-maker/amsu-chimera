@@ -56,7 +56,7 @@ function renderLimbs() {
     <h2>${esc(climate.title)}</h2>
     <div class="tech">${esc(climate.tech)}</div>
     <div class="metric">${esc(h.value)}</div>
-    <div class="ci">${esc(h.metric)} · verdict "${esc(h.verdict)}」<br>
+    <div class="ci">${esc(h.metric)} · verdict "${esc(h.verdict)}"<br>
       Bootstrap interval station×year [${esc(h.bootstrap_station_year.join(", "))}]<br>
       year-block [${esc(h.bootstrap_year_block.join(", "))}]</div>
     <ul class="notes">${notes}</ul>

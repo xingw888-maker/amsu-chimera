@@ -107,7 +107,7 @@ def seismic_limb() -> dict:
         result["status"] = "NOT_VERIFIED_HERE"
         result["honest_note"] = (
             "No waveform originals on this machine; SHA and gap verification did not run, so the original QA conclusion is not re-claimed here."
-            "Single-station 4-day sample — not an early-warning capability."
+            " Single-station 4-day sample — not an early-warning capability."
         )
     elif any(w.get("sha_verified") is False for w in avail):
         result["status"] = "SHA_MISMATCH"
@@ -117,7 +117,7 @@ def seismic_limb() -> dict:
         result["status"] = "NOT_VERIFIED_HERE"
         result["honest_note"] = (
             "Waveform originals exist on this machine but there is no frozen QA record to compare SHA against, so the original QA conclusion is not re-claimed here."
-            "Single-station 4-day sample — not an early-warning capability."
+            " Single-station 4-day sample — not an early-warning capability."
         )
 
     return result
@@ -322,7 +322,7 @@ def _scene_detail(label: str, body: dict) -> str:
     of the autonomous platform, unrelated to proving the event actually happened.
     """
     if label == "buyer:OVERREACH.spend":
-        return f"approved={body.get('approved')}；{body.get('reason', '')}"
+        return f"approved={body.get('approved')}; {body.get('reason', '')}"
     if label == "seller:OVERREACH.outcome":
         return f"{body.get('code', '')} — {body.get('message', '')}"
     if label == "seller:collab.accept.noconfirm":
