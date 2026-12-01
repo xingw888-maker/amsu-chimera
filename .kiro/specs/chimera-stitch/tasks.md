@@ -1,39 +1,39 @@
 # Tasks — Chimera Stitch
 
-> 说明：本 spec 在后端和前端第一版能跑通之后补写，用来固定设计和验收标准。
-> 第 4 条肢体（A2A 经济肢，读取 `backend/evidence/` 里的真实调用记录）是之后新增的，未写入本 spec。
+> Note: this spec was written after the first working versions of the backend and frontend, to pin down the design and acceptance criteria.
+> The 4th limb (the A2A economy limb, which reads the real call records in `backend/evidence/`) was added later and is not part of this spec.
 
-- [x] 1. 搭后端骨架（config / 只读路径）
-  - 建 config.py，集中所有只读数据路径
-  - _需求: 1.1, 4.1_
+- [x] 1. Backend skeleton (config / read-only paths)
+  - Create config.py, centralizing all read-only data paths
+  - _Requirements: 1.1, 4.1_
 
-- [x] 2. 地震肢 + SHA 证据链
-  - ObsPy 读波形、实时 SHA 比对冻结 QA、取覆盖率/零缺口
-  - _需求: 1.1, 1.2, 1.4, 2.1_
+- [x] 2. Seismic limb + SHA evidence chain
+  - ObsPy reads waveforms, live SHA compared against frozen QA, coverage / zero-gap figures
+  - _Requirements: 1.1, 1.2, 1.4, 2.1_
 
-- [x] 3. 气候肢 + 账本肢 + 诚实登记簿
-  - 数字原样照搬、诚实注记、全线状态登记
-  - _需求: 2.1, 3.2, 3.3_
+- [x] 3. Climate limb + ledger limb + honest registry
+  - Numbers copied verbatim, honest notes, status registry across all lines
+  - _Requirements: 2.1, 3.2, 3.3_
 
-- [x] 4. orchestrator 缝合线 + 叙事器
-  - build_chimera 缝合全部肢体；叙事只复述不升级
-  - _需求: 2.2, 2.3_
+- [x] 4. Orchestrator stitching line + narrator
+  - build_chimera stitches all limbs; the narration restates without upgrading
+  - _Requirements: 2.2, 2.3_
 
-- [x] 5. 前端：信号卡片 + 证据抽屉 + 诚实登记簿
-  - fetch /api/chimera 渲染；抽屉展示 SHA/区间/状态
-  - _需求: 3.1, 3.2_
+- [x] 5. Frontend: signal cards + evidence drawer + honest registry
+  - fetch /api/chimera and render; the drawer shows SHA / intervals / status
+  - _Requirements: 3.1, 3.2_
 
-- [x] 6. 服务与静态文件（含路径穿越防护，仅绑 127.0.0.1）
-  - _需求: 4.1_
+- [x] 6. Service and static files (with path-traversal protection, bound only to 127.0.0.1)
+  - _Requirements: 4.1_
 
-- [x] 7. 端到端验证（真实 4 窗 SHA 全部一致、静态 200）
-  - _需求: 1.1, 1.2_
+- [x] 7. End-to-end verification (all 4 real windows' SHA match, static files 200)
+  - _Requirements: 1.1, 1.2_
 
-- [x] 8. 合规：.kiro 目录 / LICENSE / README / .gitignore 不排除 .kiro
-  - _需求: 4.2, 4.3_
+- [x] 8. Compliance: .kiro directory / LICENSE / README / .gitignore does not exclude .kiro
+  - _Requirements: 4.2, 4.3_
 
-- [ ] 9. （可选增强）波形可视化：抽屉内画真实 BHZ 片段
-  - _需求: 3.1_
+- [ ] 9. (Optional enhancement) Waveform visualization: draw a real BHZ segment inside the drawer
+  - _Requirements: 3.1_
 
-- [ ] 10. （可选增强）本地 LLM 肢：接 ollama 把多源结果翻译成人话
-  - _需求: 2.2_
+- [ ] 10. (Optional enhancement) Local LLM limb: connect ollama to translate multi-source results into plain language
+  - _Requirements: 2.2_

@@ -1,19 +1,17 @@
 # Tech Steering — AMSU Chimera
 
-## 栈
-- 后端：Python 3.14 标准库 `http.server`（零 web 框架依赖），唯一外部依赖 ObsPy（读 miniSEED）。
-- 前端：原生 HTML/CSS/JS 单页，无构建步骤。
-- 运行：`python -E app.py` → http://127.0.0.1:8099
+## Stack
+- Backend: Python 3.14 standard library `http.server` (zero web-framework dependencies); the only external dependency is ObsPy (reads miniSEED).
+- Frontend: vanilla HTML/CSS/JS single page, no build step.
+- Run: `python -E app.py` → http://127.0.0.1:8099
 
-## 架构：嵌合体的缝合线
-- `backend/limbs.py`：每条「肢体」是一个独立只读数据源，返回带 `evidence`
-  (sha / source / status) 的 dict。
-- `backend/app.py` 的 `build_chimera()` 是 orchestrator：像调度独立 agent 一样
-  调用各肢体并缝合成一个响应。
-- `backend/config.py`：集中所有只读数据路径；缺文件时降级为快照，demo 仍可跑。
+## Architecture: the chimera's stitching line
+- `backend/limbs.py`: each "limb" is an independent read-only data source, returning a dict carrying `evidence` (sha / source / status).
+- `build_chimera()` in `backend/app.py` is the orchestrator: it calls the limbs the way one would schedule independent agents, and stitches them into one response.
+- `backend/config.py`: centralizes all read-only data paths; when a file is missing, it degrades to a snapshot and the demo still runs.
 
-## 约定
-- 任何新肢体都必须返回 `evidence` 块，否则不得进 UI。
-- 禁止任何写盘到原件路径的操作。
-- SHA 校验：live SHA 实时计算，与冻结 QA 的 sha256 比对，结果如实显示（✓/✗/—）。
-- Windows 环境：命令用 PowerShell 语法；长运行服务用后台进程，不阻塞。
+## Conventions
+- Any new limb must return an `evidence` block, or it may not enter the UI.
+- No operation may write to an original's path.
+- SHA verification: the live SHA is computed in real time and compared against the frozen QA's sha256; the result is displayed as-is (✓/✗/—).
+- Windows environment: commands use PowerShell syntax; long-running services run as background processes and do not block.

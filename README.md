@@ -1,107 +1,103 @@
-# AMSU Chimera — 可信的多信号地球观测嵌合体
+# AMSU Chimera — A Trustworthy Multi-Signal Earth-Observation Chimera
 
-> Frankenstein 赛道作品：把地震波形、气候再分析、卫星植被、多 agent 编排、本地 LLM 与防篡改证据链，缝成一个嵌合体应用。
-> **设计红线：只缝合技术管道，不夸大任何科研结论。** 每个数字都带原文口径、SHA 校验和诚实的置信区间/状态标注。
+> A Frankenstein-track entry: seismic waveforms, climate reanalysis, satellite vegetation, multi-agent orchestration, a local LLM and a tamper-evident evidence chain, stitched into one chimera application.
+> **Design red line: we stitch technical pipelines only — we never inflate any research conclusion.** Every number carries its original wording, a SHA check, and an honest confidence interval / status label.
 
-## 它是什么
+## What it is
 
-一条把互不相容的技术拼在一起的流水线：
+A pipeline that stitches mutually incompatible technologies together:
 
-| 肢体 | 技术 | 真实来源 | 状态 |
+| Limb | Technology | Real source | Status |
 |---|---|---|---|
-| 地震肢 | ObsPy / miniSEED 解析 + SHA256 校验 | R05 探针 P1–P4 波形 | ✅ 真实 |
-| 气候肢 | ERA5 日值派生特征 | G8 气象滞后模型 | ✅ 真实 |
-| 账本肢 | 一次性锁 + 逐窗 SHA 证据链 | R05 控制目录 | ✅ 真实 |
-| **A2A 经济肢** | 真实双 Agent 商业协作 + RLS/ACL/PDP 治理 + 讯飞 Spark 解说 | 隔离沙箱里真实运行的 A2A 平台 | ✅ 真实（37 步全绿） |
+| Seismic limb | ObsPy / miniSEED parsing + SHA256 verification | R05 probe P1–P4 waveforms | ✅ Real |
+| Climate limb | ERA5 daily derived features | G8 meteorological-lag model | ✅ Real |
+| Ledger limb | One-shot lock + per-window SHA evidence chain | R05 control directory | ✅ Real |
+| **A2A economy limb** | Real two-agent commercial collaboration + RLS/ACL/PDP governance + iFlytek Spark narration | The real A2A platform running in an isolated sandbox | ✅ Real (37/37 steps green) |
 
-> 编排器把每条数据源当作一个独立的、只读的 agent 来调度，再缝合成单一响应。
+> The orchestrator schedules each data source as an independent, read-only agent, then stitches them into a single response.
 
-## 核心卖点：敢说"我还不知道"，也敢当场说"不"
+## The core pitch: it dares to say "I don't know yet", and to say "no" on the spot
 
-在一个 AI 满天吹牛的赛场上，这个嵌合体把**诚实做成了功能**，分两层：
+In a contest full of AI bragging, this chimera turns **honesty into a feature**, on two levels:
 
-1. **敢说"我不知道"** —— 每个信号旁都有"证据抽屉"，展示 SHA、置信区间，以及系统主动标注的 `重现` / `未能判定` / `NO_GO` / `封存`。气候肢有正结果也主动声明"低功效、非严格事前、非预警"。
+1. **It dares to say "I don't know"** — every signal has an "evidence drawer" showing SHAs, confidence intervals, and the system's own status labels: `Reproduced` / `Undetermined` / `NO_GO` / `Sealed`. Even with a positive result, the climate limb proactively declares itself "low-power, not strictly ex-ante, not an early warning".
 
-2. **敢当场说"不"** —— A2A 经济肢是一场**真实的双 Agent 商业协作**（买方发需求→卖方接单→交付真实文件→买方验收，全程走真实平台 API，37 步全绿）。而真正的卖点是三处**被当场拒绝**的越权：
-   - 卖方未经人工确认就接单 → **423**，必须人来点头（REQUIRE_HUMAN）；
-   - Agent 想超额花掉 99 万 → 护栏拒绝、**approved=false**，一分钱没动；
-   - 卖方想越权替买方验收 → **403 NOT_INITIATOR**，验收权只属发起方。
+2. **It dares to say "no" on the spot** — the A2A economy limb is a **real two-agent commercial collaboration** (buyer posts a need → seller takes the job → delivers a real file → buyer accepts; the whole chain runs over the real platform API, 37/37 steps green). The real pitch is the three places where overreach is **rejected on the spot**:
+   - Seller accepts a job without human confirmation → **423** — a human must approve (REQUIRE_HUMAN);
+   - An agent tries to spend 990,000 over the limit → the guardrail rejects it, **approved=false**, and not a cent moves;
+   - Seller tries to accept the delivery on the buyer's behalf → **403 NOT_INITIATOR** — the acceptance right belongs only to the initiator.
 
-   讯飞 Spark 大模型生成中文解说，**只复述已验证事实**，把被拒绝的步骤如实说成"护栏正常工作"，不把演示吹成"已上线/绝对安全"。
+   iFlytek Spark generates the narration, **restating verified facts only**: it describes the rejected steps honestly as "the guardrail working as designed", and never inflates the demo into "live in production / absolutely safe".
 
-## 运行
+## Run
 
 ```bash
-pip install -r requirements.txt   # obspy 已装则可跳过
-python backend/app.py             # 启动本地服务 http://127.0.0.1:8099
+pip install -r requirements.txt   # skip if obspy is already installed
+python backend/app.py             # start the local service at http://127.0.0.1:8099
 ```
 
-然后浏览器打开 http://127.0.0.1:8099 。
+Then open http://127.0.0.1:8099 in a browser.
 
-## 评委测试说明（Judges' test guide）
+## Judges' test guide
 
-> 应用完全自包含：A2A 肢读取随仓库附带的真实证据（`backend/evidence/`），
-> **无需连接任何外部服务、无需任何密钥**即可完整运行。
+> The application is fully self-contained: the A2A limb reads the real evidence bundled with the repo (`backend/evidence/`), so it runs completely **with no external service and no keys**.
 
-1. `python backend/app.py` → 打开 http://127.0.0.1:8099 。
-2. 顶部横幅应显示"已缝合 **4 条异构肢体**"。
-3. **地震肢** → 点"证据抽屉"：看每个波形窗 `live` 与 `frozen` 两行 SHA256 **逐一一致**（标"校验一致"），ObsPy 缺口为 0。
-   - 若本机无原始波形，会优雅降级并如实标注"缺"，不编造。
-4. **A2A 经济肢** → 点"证据抽屉"：看 12 个真实步骤的 HTTP 状态，重点是三条**按设计拒绝**：
-   - `423` 未人工确认接单（REQUIRE_HUMAN）；
-   - `approved=false` 超额消费被护栏拒绝（99 万）；
-   - `403 NOT_INITIATOR` 越权替对方验收。
-   - 底部为讯飞 Spark 的真实解说（含 token 用量），只复述已验证事实。
-5. **诚实登记簿**：看系统主动展示的真实状态（如"重现（低功效）""技术通过 / 收口"），以及对其它未发表研究线的泛化占位——系统主动暴露不确定与边界，而不是藏起来。
+1. `python backend/app.py` → open http://127.0.0.1:8099 .
+2. The top banner should say the chimera "stitches **4 heterogeneous limbs**".
+3. **Seismic limb** → click "Evidence drawer": for each waveform window, the `live` and `frozen` SHA256 rows should match one by one (labeled "SHA match"), and the ObsPy gap count should be 0.
+   - If no waveform originals exist on the machine, it degrades gracefully and honestly labels them "missing" — it never fabricates.
+4. **A2A economy limb** → click "Evidence drawer": see the HTTP statuses of the 12 real steps, focusing on the three **rejections by design**:
+   - `423` accepting without human confirmation (REQUIRE_HUMAN);
+   - `approved=false` over-limit spend rejected by the guardrail (990,000);
+   - `403 NOT_INITIATOR` accepting on the other party's behalf.
+   - At the bottom is iFlytek Spark's real narration (with token usage), restating verified facts only.
+5. **Honest registry**: see the real statuses the system surfaces on its own (e.g. "Reproduced (low-power)", "Technique passed / closed"), plus the generalized placeholder for other unpublished research lines — the system exposes its own uncertainty and boundaries instead of hiding them.
 
-无头自检（可选）：启动后运行 `DEMO_SCRIPT.md` 末尾给出的自检片段，应看到
-"4 条肢体、a2a 37/37 全绿、三条拒绝都 verified、讯飞 called=True"。
+Headless self-check (optional): after starting the service, run the self-check snippet at the end of `DEMO_SCRIPT.md`; you should see
+"4 limbs, A2A 37/37 all green, all three rejections verified, iFlytek called=True".
 
-## 演示视频
+## Demo video
 
-- YouTube：https://youtu.be/m7s0dw72fpk
+- YouTube: https://youtu.be/m7s0dw72fpk
 
-## A2A 经济肢的证据来源
+## Where the A2A economy limb's evidence comes from
 
-A2A 肢读取两份**字节级真实捕获**的证据（`backend/evidence/`）：
-- `step6_evidence.json` —— 一场真实双 Agent 商业协作的 37 步 API 结果（含三处越权被拒的真实响应体）；
-- `step6_narration.json` —— 讯飞 Spark 对上述证据的真实解说（含 token 用量）。
+The A2A limb reads two **byte-level real captures** of evidence (`backend/evidence/`):
+- `step6_evidence.json` — the 37 API steps of one real two-agent commercial collaboration (including the real response bodies of the three rejected overreach attempts);
+- `step6_narration.json` — iFlytek Spark's real narration of that evidence (with token usage).
 
-这些是在一个**隔离沙箱**里对真实 A2A 平台 API 跑出来的：合成数据、无真实付款、无外部调用。
-交付文件的 file 证据由运维按真实流水线口径补齐（平台的 HTTP artifact 端点不写 file 证据，属已记录的缺陷），
-但 deliver 调用本身真实，经过 PDP + 授权 + 逐字节 SHA256/size 校验。这一点在 UI 的"诚实声明"里如实披露。
+These were run against the real A2A platform API inside an **isolated sandbox**: synthetic data, no real payments, no external calls.
+The delivered file's file-evidence was seeded by the operator in the same shape the real pipeline produces (the platform's HTTP artifact endpoint does not write file evidence — a documented defect), but the deliver call itself is real and passes PDP + authorization + byte-by-byte SHA256/size verification. This is disclosed as-is in the UI's "Honest note".
 
-## 安全边界（严格遵守）
+## Safety boundaries (strictly observed)
 
-- 波形原件 **只读**，绝不写回、绝不上传。
-- 科研结论 JSON 的数字 **原样照搬**，不改口径。
-- A2A 证据为只读捕获；隔离沙箱、合成数据、无真实付款、无外部调用。讯飞 API key 仅以环境变量传入，**不入库、不进仓库**。
-- 不碰生产服务器、不碰受控锁文件、不复制任何私钥。
-- 所有数据加载路径可在 `backend/config.py` 配置；缺文件时优雅降级并如实标注，demo 仍可跑。
+- Waveform originals are **read-only** — never written back, never uploaded.
+- Numbers in the research-conclusion JSONs are **copied verbatim** — the wording is never altered.
+- A2A evidence is a read-only capture; isolated sandbox, synthetic data, no real payments, no external calls. The iFlytek API key is passed only via environment variable — **never stored, never committed to the repo**.
+- No production servers are touched, no controlled lock files are touched, no private keys are copied.
+- All data loading paths are configurable in `backend/config.py`; when a file is missing, the demo degrades gracefully, labels it honestly, and still runs.
 
-## 数据来源与致谢（Data sources & attribution）
+## Data sources & attribution
 
-本作品不在仓库内分发任何第三方原始数据；只读取/校验本地既有副本，或展示由其派生的
-单点统计量与哈希。相关公开数据集的版权与引用要求归各自来源所有：
+This work does not distribute any third-party raw data in the repo; it only reads/verifies existing local copies, or displays single-point statistics and hashes derived from them. Copyright and citation requirements for the public datasets belong to their respective sources:
 
-- **地震波形**：USArray / Transportable Array（TA 台网），通过 IRIS / EarthScope 数据中心获取。
-  本作品仅计算并展示波形文件的 SHA256 与元数据，**不分发波形原件**。
-  致谢：Data from the EarthScope/IRIS DMC (USArray Transportable Array).
-- **气候再分析**：ERA5（Copernicus Climate Change Service / ECMWF）派生的日值特征。
-  本作品仅展示由其得到的一个聚合统计量，**不分发 ERA5 数据**。
-  致谢：Contains modified Copernicus Climate Change Service information (ERA5).
-- **LLM 解说**：讯飞星火（iFlytek Spark），仅用于复述已验证事实；API 凭据不入库。
+- **Seismic waveforms**: USArray / Transportable Array (TA network), obtained via the IRIS / EarthScope data center.
+  This work only computes and displays the SHA256 and metadata of waveform files; it **does not distribute waveform originals**.
+  Acknowledgement: Data from the EarthScope/IRIS DMC (USArray Transportable Array).
+- **Climate reanalysis**: daily features derived from ERA5 (Copernicus Climate Change Service / ECMWF).
+  This work only displays one aggregate statistic derived from it; it **does not distribute ERA5 data**.
+  Acknowledgement: Contains modified Copernicus Climate Change Service information (ERA5).
+- **LLM narration**: iFlytek Spark, used only to restate verified facts; API credentials are never committed.
 
-> 使用者如需复用上述数据，请遵循各数据提供方的许可与引用要求。
+> If you reuse the data above, please follow each provider's license and citation requirements.
 
-## 免责声明（Disclaimer）
+## Disclaimer
 
-本作品是 **Kiroween 2026 黑客松的技术演示（demo）**，用于展示"多异构信号缝合 + 可审计诚实"
-这一理念，**不是**可投入实用的系统：
+This work is a **technical demo for the Kiroween 2026 hackathon**, showing the idea of "stitching heterogeneous signals + auditable honesty". It is **not** a production-ready system:
 
-- 地震肢为**单站短样本探针**，**不构成任何地震预警能力**，不得用于灾害决策。
-- 气候肢为**低功效、非严格事前**的回溯性统计，**不是预报/预警**，不构成任何气象或投资建议。
-- A2A 经济肢为**隔离沙箱内的合成数据演示**，**不涉及任何真实资金、真实交易或真实用户**。
-- 本作品不提供医疗、法律、金融或安全领域的专业意见。
+- The seismic limb is a **single-station, short-sample probe**; it **is not an earthquake early-warning capability** and must not be used for disaster decisions.
+- The climate limb is **low-power, not strictly ex-ante** retrospective statistics; it is **not a forecast or warning** and is not meteorological or investment advice.
+- The A2A economy limb is a **synthetic-data demo inside an isolated sandbox**; it **involves no real money, real transactions, or real users**.
+- This work provides no professional advice in medicine, law, finance, or safety.
 
-代码以 MIT 许可证开源（见 `LICENSE`）；第三方数据与模型的权利归各自所有者。
+The code is open-sourced under the MIT License (see `LICENSE`); rights in third-party data and models belong to their respective owners.

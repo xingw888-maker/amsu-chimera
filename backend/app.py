@@ -34,35 +34,35 @@ def build_chimera() -> dict:
     zero_gap = total > 0 and all(w.get("obspy_gaps") == 0 for w in avail)
     if total == 0:
         # No waveform originals on this machine: say so, claim nothing.
-        seismic_line = "地震肢：本机没有波形原件，SHA 校验和缺口核验未运行（如实标注，不编造）。"
+        seismic_line = "Seismic limb: no waveform originals on this machine; SHA and gap verification did not run (stated as-is, nothing fabricated)."
     elif verified < total:
         seismic_line = (
-            f"地震肢：{verified}/{total} 个波形窗 SHA 校验一致"
-            "（缺冻结 QA 记录或有不一致，见证据抽屉，不宣称通过）。"
+            f"Seismic limb: {verified}/{total}  waveform windows' SHA verified consistent"
+            " (frozen QA record missing or mismatches found — see the evidence drawer; no pass is claimed)."
         )
     else:
         seismic_line = (
-            f"地震肢：{verified}/{total} 个波形窗 SHA 校验一致"
-            + ("，ObsPy 交叉核验零缺口。" if zero_gap else "；ObsPy 缺口数见证据抽屉。")
+            f"Seismic limb: {verified}/{total}  waveform windows' SHA verified consistent"
+            + (", ObsPy cross-check: zero gaps." if zero_gap else "; ObsPy gap counts are in the evidence drawer.")
         )
     a2a_ev = a2a.get("evidence", {})
     a2a_line = ""
     if a2a_ev.get("available"):
         a2a_line = (
-            f"经济肢：真实双 Agent 商业全链 {a2a_ev.get('steps_met')}/"
-            f"{a2a_ev.get('steps_total')} 步达标，越权消费与越权验收被护栏/权限"
-            f"当场拒绝（423/403/approved=false），讯飞只复述已验证事实。"
+            f"Economy limb: real two-agent commercial chain {a2a_ev.get('steps_met')}/"
+            f"{a2a_ev.get('steps_total')}  steps met; overreach spend and unauthorized acceptance rejected on the spot by guardrail/permissions"
+            f" (423/403/approved=false); iFlytek restates verified facts only."
         )
     narrative = (
-        f"嵌合体已缝合 {4} 条异构肢体。{seismic_line}气候肢：G8 的 M2/M1={climate['headline']['value']} "
-        f"判定『{climate['headline']['verdict']}』，但系统主动声明这是低功效、非严格事前、"
-        f"非预警。账本肢：全程防篡改、失败也计数。{a2a_line}"
-        f"——这是一个敢说『我还不知道』、也敢当场说『不』的系统。"
+        f"The chimera stitches {4} heterogeneous limbs. {seismic_line}Climate limb: G8's M2/M1={climate['headline']['value']} "
+        f"judged '{climate['headline']['verdict']}', but the system itself declares this low-power, not strictly ex-ante,"
+        f"and not an early warning. Ledger limb: tamper-evident throughout; failures count too. {a2a_line}"
+        f" — a system that dares to say 'I don't know yet' and to say 'no' on the spot."
     )
 
     return {
         "app": "AMSU Chimera",
-        "tagline": "可信的多信号地球观测嵌合体",
+        "tagline": "A trustworthy multi-signal Earth-observation chimera",
         "narrative": narrative,
         "limbs": {"seismic": seismic, "climate": climate,
                   "ledger": ledger, "a2a": a2a},

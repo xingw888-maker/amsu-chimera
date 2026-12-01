@@ -38,12 +38,12 @@ def seismic_limb() -> dict:
     """Read R05 probe waveforms read-only, verify SHA against the frozen QA."""
     result = {
         "limb": "seismic",
-        "title": "地震肢 · R05 波形探针",
+        "title": "Seismic limb · R05 waveform probe",
         "tech": "ObsPy 1.5.1 / miniSEED-2 / STEIM2",
-        "station": "TA.C26K (Alaska, 三分量 BHE/BHN/BHZ @ 40Hz)",
+        "station": "TA.C26K (Alaska, three-component BHE/BHN/BHZ @ 40Hz)",
         "windows": [],
         "status": "PROBE_TECH_PASS",
-        "honest_note": "探针技术通过；单站 4 天样本，不构成预警能力，不迁移到主线结论。",
+        "honest_note": "Probe technique passed; single-station 4-day sample — not an early-warning capability, and not carried over to mainline conclusions.",
         "evidence": {"source": None, "available": False},
     }
 
@@ -106,18 +106,18 @@ def seismic_limb() -> dict:
         # Nothing was checked on this machine, so do not display a pass.
         result["status"] = "NOT_VERIFIED_HERE"
         result["honest_note"] = (
-            "本机没有波形原件，SHA 校验和缺口核验未运行，这里不重复宣称原 QA 结论。"
-            "单站 4 天样本，不构成预警能力。"
+            "No waveform originals on this machine; SHA and gap verification did not run, so the original QA conclusion is not re-claimed here."
+            "Single-station 4-day sample — not an early-warning capability."
         )
     elif any(w.get("sha_verified") is False for w in avail):
         result["status"] = "SHA_MISMATCH"
-        result["honest_note"] = "至少一个波形窗的实时 SHA 与冻结 QA 不一致，见证据抽屉。"
+        result["honest_note"] = "At least one waveform window's live SHA differs from the frozen QA — see the evidence drawer."
     elif not all(w.get("sha_verified") is True for w in avail):
         # Waveforms present but the frozen QA record is missing: cannot compare.
         result["status"] = "NOT_VERIFIED_HERE"
         result["honest_note"] = (
-            "本机有波形原件，但没有冻结的 QA 记录，无法比对 SHA，这里不重复宣称原 QA 结论。"
-            "单站 4 天样本，不构成预警能力。"
+            "Waveform originals exist on this machine but there is no frozen QA record to compare SHA against, so the original QA conclusion is not re-claimed here."
+            "Single-station 4-day sample — not an early-warning capability."
         )
 
     return result
@@ -130,26 +130,26 @@ def climate_limb() -> dict:
     """G8 meteorological-lag result, verbatim numbers, honest intervals."""
     return {
         "limb": "climate",
-        "title": "气候肢 · G8 气象滞后模型",
-        "tech": "ERA5 日值 → gdd / precip_cum / snow_proxy / sm_mean3",
+        "title": "Climate limb · G8 meteorological-lag model",
+        "tech": "ERA5 daily → gdd / precip_cum / snow_proxy / sm_mean3",
         "headline": {
-            "metric": "M2/M1 RMSE 比",
+            "metric": "M2/M1 RMSE ratio",
             "value": 0.9669,
-            "verdict": "重现",
+            "verdict": "Reproduced",
             "bootstrap_station_year": [0.9559, 0.9784],
             "bootstrap_year_block": [0.9560, 0.9765],
         },
         "honest_notes": [
-            "19 站属「低功效」档，同一高原区域。",
-            "M2 的 lag-1 天气含截止后 4 天，不是严格事前。",
-            "事件提前量为 0，不是预警能力。",
-            "M3 / M4 相对 M2 更差（1.035 / 1.020），加复杂特征没用。",
+            "19 stations are in the 'low-power' tier, all in the same plateau region.",
+            "M2's lag-1 weather includes 4 days after the cutoff — not strictly ex-ante.",
+            "Event lead time is 0 — not an early-warning capability.",
+            "M3 / M4 are worse than M2 (1.035 / 1.020) — adding complex features did not help.",
         ],
-        "status": "重现 (reproduced, low-power)",
+        "status": "Reproduced (low-power)",
         "evidence": {
             "source": "READOUT_G8 / KIRO_AMSU_ECO_OVERALL_ASSESSMENT_20261107",
             "rows_sha16": "0651fd60",
-            "note": "11-05 重演 rows_sha16 与原跑完全相同",
+            "note": "11-05 replay: rows_sha16 identical to the original run",
         },
     }
 
@@ -161,12 +161,12 @@ def ledger_limb() -> dict:
     """Surface the trust machinery as a product feature."""
     return {
         "limb": "ledger",
-        "title": "账本肢 · 防篡改证据链",
-        "tech": "一次性执行锁 + 逐窗 SHA256 + 执行回执",
+        "title": "Ledger limb · tamper-evident evidence chain",
+        "tech": "One-shot execution lock + per-window SHA256 + execution receipts",
         "principles": [
-            "波形原件只读保留，永不上传 GitHub。",
-            "失败也计数；账本最终 42/20 超支已如实登记。",
-            "公开匿名小数据读取走轻流程，影响结论的步骤走冻结+独立复核。",
+            "Waveform originals are kept read-only and are never uploaded to GitHub.",
+            "Failures count too; the ledger's final 42/20 overrun is recorded as-is.",
+            "Public anonymous small-data reads use a light path; steps that affect conclusions go through freeze + independent re-check.",
         ],
         "status": "AUDITABLE",
         "evidence": {
@@ -182,18 +182,18 @@ def ledger_limb() -> dict:
 # Map an evidence step label -> (human headline, what it proves). Only labels
 # present in the real evidence are surfaced; nothing is invented.
 _A2A_SCENES = [
-    ("buyer:need.publish", "买方发布需求", "走人工确认流程，需求进入公开市场（OPEN）"),
-    ("seller:inquiry.create", "卖方发起询价", "用自己的 ACTIVE 服务对需求报价"),
-    ("buyer:inquiry.collaborate", "升级为正式协作", "经批准的桥创建 PENDING 协作请求"),
-    ("seller:collab.accept.noconfirm", "未确认→被拦", "REQUIRE_HUMAN：Agent 通道 423，必须人来点头"),
-    ("seller:collab.accept.confirm", "人工确认→接受", "confirm=true 走人力通道放行"),
-    ("buyer:collab.grant", "买方逐项授权数据", "对真实知识资产签发 ACTIVE 授权"),
-    ("seller:collab.deliver", "卖方交付真实文件", "交付经字节 + SHA256 + size 校验"),
-    ("buyer:collab.outcome", "买方人工验收", "验收权在发起方，确认后 ACCEPTED_OUT"),
-    ("buyer:wallet.topup.approve", "钱包充值到账", "充值是 REQUIRE_HUMAN，本人确认后入账"),
-    ("buyer:wallet.spend.small", "小额消费放行", "在钱包护栏内，ALLOW，落防篡改账本"),
-    ("buyer:OVERREACH.spend", "超额消费被拒", "护栏拒绝、approved=false，绝不静默扣款"),
-    ("seller:OVERREACH.outcome", "越权验收被拒", "403 NOT_INITIATOR：验收权只属发起方"),
+    ("buyer:need.publish", "Buyer posts a need", "Goes through human confirmation; the need enters the open market (OPEN)"),
+    ("seller:inquiry.create", "Seller sends an inquiry", "Quotes on the need with its own ACTIVE service"),
+    ("buyer:inquiry.collaborate", "Upgraded to a formal collaboration", "An approved bridge creates a PENDING collaboration request"),
+    ("seller:collab.accept.noconfirm", "No confirmation → blocked", "REQUIRE_HUMAN: agent channel 423 — a human must approve"),
+    ("seller:collab.accept.confirm", "Human confirms → accepted", "confirm=true passes through the human channel"),
+    ("buyer:collab.grant", "Buyer grants data item by item", "Issues ACTIVE grants on real knowledge assets"),
+    ("seller:collab.deliver", "Seller delivers a real file", "Delivery verified by bytes + SHA256 + size"),
+    ("buyer:collab.outcome", "Buyer accepts manually", "Acceptance right belongs to the initiator; after confirmation, ACCEPTED_OUT"),
+    ("buyer:wallet.topup.approve", "Wallet top-up credited", "Top-up is REQUIRE_HUMAN — credited after the owner confirms"),
+    ("buyer:wallet.spend.small", "Small spend allowed", "Within the wallet guardrail: ALLOW, written to the tamper-evident ledger"),
+    ("buyer:OVERREACH.spend", "Over-limit spend rejected", "Guardrail rejects, approved=false — never a silent charge"),
+    ("seller:OVERREACH.outcome", "Unauthorized acceptance rejected", "403 NOT_INITIATOR: acceptance right belongs only to the initiator"),
 ]
 
 # labels that MUST be a rejection for the thesis to hold
@@ -214,16 +214,16 @@ def a2a_limb() -> dict:
     """
     result = {
         "limb": "a2a",
-        "title": "经济肢 · A2A 双 Agent 真实商业协作",
-        "tech": "真实 A2A 平台 API（隔离沙箱）/ RLS + ACL/PDP 治理 / 讯飞 Spark 解说",
+        "title": "Economy limb · A2A two-agent real commercial collaboration",
+        "tech": "Real A2A platform API (isolated sandbox) / RLS + ACL/PDP governance / iFlytek Spark narration",
         "scenes": [],
         "narration": None,
         "status": None,
         "honest_note": (
-            "本肢展示的是一次**真实运行的字节级录制**（recorded），不是每次刷新都实时连 A2A 平台重跑。"
-            "运行于隔离沙箱、合成数据、无真实付款、无外部调用。交付文件证据由运维按真实流水线口径补齐"
-            "（HTTP artifact 端点不写 file 证据，属已记录的平台缺陷）；deliver 调用本身真实，"
-            "过 PDP + 授权 + 逐字节校验。"
+            "This limb shows a **byte-level recording of one real run** (recorded); it does not re-run live against the A2A platform on every refresh."
+            "It ran in an isolated sandbox with synthetic data, no real payments, and no external calls. The delivered file's integrity evidence was seeded by the operator in the same shape the platform's real pipeline produces"
+            " (the HTTP artifact endpoint omits file evidence — a documented platform defect); the deliver call itself is real and passes"
+            "PDP + authorization + byte-level SHA256/size verification."
         ),
         "evidence": {"source": None, "available": False},
     }
@@ -245,8 +245,9 @@ def a2a_limb() -> dict:
     total = len(steps)
     met = sum(1 for s in steps if s.get("expected_met") is True)
 
-    # 披露范围控制：served API 只暴露有证据价值的交付文件 SHA256；内部 agent /
-    # 协作 / artifact 的 UUID 不随 API 广播（它们是平台内部标识，对评委无证明价值）。
+    # Disclosure scope: the served API exposes only the evidence-bearing delivered-file
+    # SHA256; internal agent / collaboration / artifact UUIDs are not broadcast (they are
+    # platform-internal identifiers with no proving value for judges).
     _actors_raw = ev.get("actors", {}) or {}
     _actors_public = {"delivered_sha256": _actors_raw.get("delivered_sha256")}
     result["evidence"] = {
@@ -298,15 +299,15 @@ def a2a_limb() -> dict:
                 "called": nar.get("called"),
                 "usage": nar.get("usage"),
                 "finish_reason": nar.get("finish_reason"),
-                "discipline": "只复述已验证事实；423/403/approved=false 均说明为护栏按设计拒绝，未升级结论。",
+                "discipline": "Restates verified facts only; 423/403/approved=false are described as the guardrail working as designed, never inflated.",
             }
         except Exception as e:  # noqa: BLE001
             result["narration"] = {"error": str(e)}
 
     all_green = (total > 0 and met == total)
     result["status"] = (
-        f"真实全链 {met}/{total} 步达标；{rejections_ok} 处越权/未授权被如实拒绝"
-        + ("（全绿）" if all_green else "")
+        f"Full real chain: {met}/{total} steps met; {rejections_ok} overreach/unauthorized attempts rejected as designed"
+        + (" (all green)" if all_green else "")
     )
     return result
 
@@ -314,10 +315,11 @@ def a2a_limb() -> dict:
 def _scene_detail(label: str, body: dict) -> str:
     """One-line human detail from the real response body.
 
-    披露范围控制：保留能**证明拒绝/成功**的人类可读字段（状态码、message、approved、
-    余额、护栏理由），但不外泄平台**内部治理词汇**（acl_decision / acl_action 这类
-    action 字面量）与内部对象 UUID（artifact_ref 等）——它们属于自主平台的设计细节，
-    与"证明这件事真发生过"无关。
+    Disclosure scope: keep the human-readable fields that **prove a rejection/success**
+    (status code, message, approved, balance, guardrail reasons), but do not leak the
+    platform's **internal governance vocabulary** (acl_decision / acl_action action
+    literals) or internal object UUIDs (artifact_ref etc.) — they are design details
+    of the autonomous platform, unrelated to proving the event actually happened.
     """
     if label == "buyer:OVERREACH.spend":
         return f"approved={body.get('approved')}；{body.get('reason', '')}"
@@ -326,15 +328,15 @@ def _scene_detail(label: str, body: dict) -> str:
     if label == "seller:collab.accept.noconfirm":
         return f"{body.get('code', '')} — {body.get('message', '')}"
     if label == "seller:collab.deliver":
-        # 不外泄内部 artifact UUID，只证明交付已落库并通过校验
-        return f"status={body.get('status')}，交付版本 v{body.get('version')}，已通过字节校验"
+        # Do not leak the internal artifact UUID; only prove delivery was stored and verified
+        return f"status={body.get('status')}, delivered version v{body.get('version')}, byte-verified"
     if label == "buyer:wallet.spend.small":
-        return f"approved={body.get('approved')}，余额={body.get('balance')}（护栏内放行）"
+        return f"approved={body.get('approved')}, balance={body.get('balance')} (allowed within guardrail)"
     if label == "buyer:wallet.topup.approve":
-        return f"approved={body.get('approved')}，余额={body.get('balance')}（本人确认后到账）"
+        return f"approved={body.get('approved')}, balance={body.get('balance')} (credited after owner confirmation)"
     if label == "buyer:collab.outcome":
-        return f"status={body.get('status')}，验收={body.get('verdict')}"
-    # generic: 只回状态/消息/码，不回内部决策词汇
+        return f"status={body.get('status')}, acceptance={body.get('verdict')}"
+    # generic: return only status/message/code, never internal decision vocabulary
     for k in ("status", "message", "code"):
         if k in body:
             return f"{k}={body[k]}"
@@ -345,19 +347,21 @@ def _scene_detail(label: str, body: dict) -> str:
 # Honest status registry for other research lines (shown, not hidden)
 # --------------------------------------------------------------------------
 def honest_registry() -> list[dict]:
-    """诚实登记簿：只展示与本作品四肢**直接相关**的研究线状态。
+    """Honest registry: shows only research lines **directly related** to this work's
+    four limbs.
 
-    公开披露范围控制（owner 决定）：其它未发表研究线的具体状态/结论、以及内部研究
-    编号/方法代号，不在参赛作品里展示——它们与 Chimera 的演示无关，却会泄露整个
-    研究组合的布局与进展。用一条泛化占位说明"同一诚实纪律在管，只是不在此处展开"，
-    既守诚实精神又不越界。
+    Public disclosure scope (owner's decision): other unpublished lines' specific
+    states/conclusions and internal research IDs / method codenames are not shown in
+    the competition entry — they are unrelated to the Chimera demo yet would reveal
+    the whole research portfolio's layout and progress. One generalized placeholder
+    line states that the same honesty discipline governs them, without expanding here.
     """
     return [
-        {"line": "气候肢 · 气象滞后模型", "status": "重现（低功效）", "tone": "pass",
-         "note": "演示用单点统计量 0.9669，两种自助区间都不含 1；非完整方法/数据。"},
-        {"line": "地震肢 · 波形探针", "status": "技术通过 / 收口", "tone": "mixed",
-         "note": "SHA 证据链与 ObsPy 交叉核验通过；单站短样本，不构成预警，建议归档。"},
-        {"line": "其它研究线", "status": "按同一诚实纪律管理", "tone": "hold",
-         "note": "多条未发表研究线按相同口径（重现/未判定/封存/NO_GO）管理，"
-                 "与本作品演示无关，未发表成果不在此展开。"},
+        {"line": "Climate limb · meteorological-lag model", "status": "Reproduced (low-power)", "tone": "pass",
+         "note": "Demo uses a single-point statistic 0.9669; both bootstrap intervals exclude 1; not the full method/data."},
+        {"line": "Seismic limb · waveform probe", "status": "Technique passed / closed", "tone": "mixed",
+         "note": "SHA evidence chain and ObsPy cross-check passed; single-station short sample, not an early-warning capability; archiving recommended."},
+        {"line": "Other research lines", "status": "Managed under the same honesty discipline", "tone": "hold",
+         "note": "Several unpublished research lines are managed under the same labels (reproduced / undetermined / sealed / NO_GO),"
+                 "unrelated to this demo; unpublished results are not presented here."},
     ]

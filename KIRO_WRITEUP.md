@@ -1,76 +1,54 @@
-# 如何使用 Kiro 构建 AMSU Chimera
+# How AMSU Chimera Was Built with Kiro
 
-> Kiroween 规则要求提交一份"如何使用 Kiro"的说明，且 Kiro 使用不充分可被取消资格。
-> 本文如实记录 Kiro 在本项目中的实际参与——整个缝合层由 Kiro 从零构建。
+> The Kiroween rules require a write-up of "how Kiro was used", and insufficient Kiro usage can be grounds for disqualification.
+> This document records Kiro's actual involvement in this project honestly — the entire stitching layer was built from scratch by Kiro.
 
-## 一句话
-AMSU Chimera 的代码、规格、steering 与 hook 配置都是在 Kiro 里、由 Kiro 驱动、
-在提交期内写成的。Kiro 不只是补全代码，而是承担了架构、实现、验证与合规核对。
+## In one sentence
+AMSU Chimera's code, specs, steering and hook configuration were all written inside Kiro, driven by Kiro, during the submission period. Kiro did not merely autocomplete code — it carried the architecture, implementation, verification and compliance checking.
 
-## Kiro 实际做的事
+## What Kiro actually did
 
-### 1. Spec（.kiro/specs/chimera-stitch/）
-Kiro 写出 requirements → design → tasks 三件套（EARS 格式验收标准）。
-**说明：这份 spec 是在后端和前端的第一版能跑通之后补写的**，用来固定设计、
-验收标准和合规要求，不是先写 spec 再实现。第 4 条肢体（A2A 经济肢）是之后新增的，
-没有写进这份 spec。
+### 1. Spec (.kiro/specs/chimera-stitch/)
+Kiro wrote the requirements → design → tasks trio (with EARS-format acceptance criteria).
+**Note: this spec was written after the first working versions of the backend and frontend**, to pin down the design, acceptance criteria and compliance requirements — it was not written before the implementation. The 4th limb (the A2A economy limb) was added later and is not part of this spec.
 
-### 2. Steering（.kiro/steering/）
-- `product.md`：写下"结论口径只能原样照搬、诚实状态必须展示"这条红线。
-- `tech.md` / `structure.md`：记录技术栈、架构约定（每条肢体必带 evidence 块）、目录结构。
-这些文件也是在第一版实现之后加入的。开发会话的工作目录不是本项目目录，
-所以我们没有证据表明 Kiro 在写每一段代码时都自动加载了它们，这里不做这样的声明。
+### 2. Steering (.kiro/steering/)
+- `product.md`: records the red line — "conclusion wording may only be copied verbatim; honesty statuses must be displayed".
+- `tech.md` / `structure.md`: record the tech stack, architecture conventions (every limb must carry an evidence block), and directory structure.
+These files were also added after the first implementation. The development sessions' working directory was not this project's directory, so we have no evidence that Kiro auto-loaded them while writing every piece of code, and we make no such claim here.
 
-### 3. Agent Hook（.kiro/hooks/readonly-guard.json）
-我们用 Kiro 创建了一个 PreToolUse hook：写入前提示确认目标不在只读科研原件路径内。
-**Kiro 创建它时明确提示"下次会话才生效"，开发记录里也没有它触发过的证据，
-所以我们不声称它拦截过任何写操作。**
-实际保证"原件只读"的是代码本身：加载器只以只读方式打开波形和 JSON，
-后端没有任何写这些路径的代码（可在 `backend/` 里直接核对）。
+### 3. Agent Hook (.kiro/hooks/readonly-guard.json)
+We used Kiro to create a PreToolUse hook: before a write, it prompts to confirm the target is not inside the read-only research-originals paths.
+**When Kiro created it, it explicitly warned that it "takes effect from the next session", and the development record contains no evidence that it ever triggered — so we do not claim it blocked any write.**
+What actually guarantees "originals stay read-only" is the code itself: the loaders only ever open waveforms and JSONs read-only, and the backend contains no code that writes to those paths (verifiable directly in `backend/`).
 
-### 4. 工具化实现与验证
-Kiro 用文件工具写出后端(app.py/limbs.py/config.py)与前端(单页)，
-用终端工具启动本地服务、调用 `/api/chimera`、确认 4 个波形窗的 live SHA 与
-冻结 QA **全部校验一致**、静态资源全部 200。验证是实跑出来的，不是声称的。
+### 4. Tool-driven implementation and verification
+Kiro used its file tools to write the backend (app.py / limbs.py / config.py) and the frontend (single page), and its terminal tools to start the local service, call `/api/chimera`, confirm that all 4 waveform windows' live SHA matched the frozen QA **exactly**, and that all static assets returned 200. The verification was actually run, not merely claimed.
 
-### 5. 第 4 条肢体：真实双 Agent 商业协作（Kiro 最密集的一段）
-A2A 经济肢不是 mock。Kiro 做了这些真实工作：
-- **读既有 A2A 平台源码**（auth/agent/market/collab/wallet/missions 路由 + PDP 接线表），
-  从源码还原出真实的商业协作契约，而不是猜 API；
-- **写驱动脚本**（`s6_commerce.py`）在一个**隔离沙箱**里对真实平台 API 跑完整条
-  商业链路：买方发需求 → 卖方接单 → 交付真实文件 → 买方验收，并刻意触发三处越权；
-- **实跑取证**：37 步全绿，三处越权被平台 ACL/PDP 当场拒绝（423 / approved=false / 403），
-  结果字节级写进 `backend/evidence/step6_evidence.json`；
-- **接讯飞 Spark** 生成解说（`s6_narrate.py`），并锁死提示词"只复述已验证事实"，
-  实测它把被拒步骤如实说成"护栏正常工作"，不夸大；
-- **把以上证据接进前端**：`limbs.py` 的 `a2a_limb()` 读证据、渲染 12 个场景 +
-  证据抽屉 + 讯飞解说。
-这段把一个真实治理平台的"安全拒绝"变成了可演示的产品卖点。
+### 5. The 4th limb: a real two-agent commercial collaboration (Kiro's most intensive stretch)
+The A2A economy limb is not a mock. Kiro did this real work:
+- **Read the existing A2A platform source** (auth/agent/market/collab/wallet/missions routes + the PDP wiring table) and reconstructed the real commercial-collaboration contract from the source instead of guessing the API;
+- **Wrote the driver script** (`s6_commerce.py`) and ran the full commercial chain against the real platform API inside an **isolated sandbox**: buyer posts a need → seller takes the job → delivers a real file → buyer accepts — and deliberately triggered three overreach attempts;
+- **Ran it and captured the evidence**: 37/37 steps green; the three overreach attempts rejected on the spot by the platform's ACL/PDP (423 / approved=false / 403), with results written byte-for-byte into `backend/evidence/step6_evidence.json`;
+- **Connected iFlytek Spark** to generate the narration (`s6_narrate.py`), with the prompt locked to "restate verified facts only"; in testing it described the rejected steps honestly as "the guardrail working as designed", without inflation;
+- **Wired the evidence into the frontend**: `a2a_limb()` in `limbs.py` reads the evidence and renders the 12 scenes + the evidence drawer + the iFlytek narration.
+This stretch turned a real governance platform's "safe rejections" into a demonstrable product pitch.
 
-### 6. 工具化验证（全栈）
-Kiro 实跑确认：4 条肢体齐全、地震 4/4 SHA ✓、A2A 37/37 全绿、三处拒绝全部 verified、
-讯飞 called=True。验证是跑出来的，不是声称的。
+### 6. Tool-driven verification (full stack)
+Kiro ran and confirmed: all 4 limbs present, seismic 4/4 SHA ✓, A2A 37/37 green, all three rejections verified, iFlytek called=True. The verification was run, not claimed.
 
-### 7. 合规守门
-Kiro 主动识别出 Kiroween 的硬门槛（根目录 `/.kiro`、不得 gitignore、LICENSE、
-Only new projects），并逐条补齐——包括在 `.gitignore` 里写注释显式提醒不要排除 `.kiro`。
+### 7. Compliance gatekeeping
+Kiro proactively identified Kiroween's hard gates (a root-level `/.kiro`, it must not be gitignored, LICENSE, "Only new projects") and fixed them one by one — including adding an explicit comment in `.gitignore` warning not to exclude `.kiro`.
 
-## 新建 vs 既有（资格合规声明 — 符合 "Only new projects created after 2026-10-30"）
+## New vs. existing (eligibility statement — per "Only new projects created after 2026-10-30")
 
-**本仓库（`hackathon-chimera`）是在比赛期间全新创建的集成应用**：本地开发始于
-2026-11-08，仓库的公开提交历史从 2026-11-09 开始（均晚于 10-30 门槛）。全新构建的包括：后端缝合器、四条肢体、前端单页、证据抽屉、
-诚实登记簿、`.kiro` 规格/steering/hook，以及驱动真实双 Agent 商业协作 + 讯飞解说的脚本。
+**This repository (`hackathon-chimera`) is an integration application created entirely new during the contest**: local development began on 2026-11-08, and the repo's public commit history starts on 2026-11-09 (both after the 2026-10-30 threshold). Built new: the backend stitcher, the four limbs, the single-page frontend, the evidence drawer, the honest registry, the `.kiro` specs/steering/hook, and the scripts that drive the real two-agent commercial collaboration + iFlytek narration.
 
-**作为只读数据源 / 运行底座被引用的既有成果（未被本项目修改、未纳入本仓库源码）**：
-- R05 地震波形原件、R05 冻结 QA、G8 气象滞后模型统计量 —— 只读引用，实时校验，从不改写或上传；
-- A2A 治理平台 —— 一个既有平台，部署到**隔离沙箱**作为 A2A 肢的运行底座。
-  本仓库**不含该平台的生产源码、密钥或内部数据**；`backend/evidence/` 里的两个 JSON
-  是对该平台 API 的真实调用结果的**只读捕获**（合成数据、临时会话 token 已脱敏）。
+**Pre-existing results referenced as read-only data sources / runtime bases (not modified by this project, and their source is not included in this repo)**:
+- R05 seismic waveform originals, R05 frozen QA, G8 meteorological-lag model statistics — read-only references, verified live, never rewritten or uploaded;
+- The A2A governance platform — a pre-existing platform, deployed into an **isolated sandbox** as the A2A limb's runtime base. This repo **contains none of that platform's production source, keys, or internal data**; the two JSONs in `backend/evidence/` are **read-only captures** of real calls to that platform's API (synthetic data; temporary session tokens redacted).
 
-换言之：集成应用本身是新的；被集成的科学结论与治理平台是既有的、只读的、如实披露的。
+In other words: the integration application itself is new; the scientific conclusions and the governance platform it integrates are pre-existing, read-only, and disclosed as such.
 
-## 为什么这体现了 Kiro 的价值
-Kiro 在这个项目里做了架构、实现、验证和合规核对，并把"不夸大结论"这条红线写进了
-steering 和 spec，还把它做进了界面：UI 里的数字原样来自冻结记录，状态标签（重现、
-未能判定、NO_GO）一并显示；没有原件时界面明确写"本机未验证"，不重复宣称通过。
-工具没有替我们做科学，但帮我们把"只说数据支持的话"落到了代码和界面里。
+## Why this shows Kiro's value
+In this project Kiro did the architecture, implementation, verification and compliance checking, and it wrote the "never inflate a conclusion" red line into the steering and the spec — and into the interface itself: the numbers in the UI come verbatim from frozen records, the status labels (Reproduced, Undetermined, NO_GO) are displayed alongside them, and when no original exists, the UI states plainly "not verified on this machine" instead of re-claiming a pass. The tool did not do the science for us, but it helped us land "only say what the data supports" in the code and in the UI.

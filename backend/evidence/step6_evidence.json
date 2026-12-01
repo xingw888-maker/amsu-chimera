@@ -11,7 +11,7 @@
       "note": "",
       "body": {
         "code": "ALREADY_REGISTERED",
-        "message": "该邮箱已经注册过，请直接登录",
+        "message": "This email is already registered; please log in directly",
         "trace_id": "<synthetic-id>"
       },
       "expected": [
@@ -41,7 +41,7 @@
       "note": "",
       "body": {
         "terms_version": "v1",
-        "terms_text": "我确认创建这个 Agent，并由我管理它的数据、记忆、技能和授权。未经我的允许，它不能替我付款、签约或公开私人资料。",
+        "terms_text": "I confirm the creation of this Agent, and I will manage its data, memory, skills and authorizations. Without my permission, it may not pay, sign contracts, or disclose my private information on my behalf.",
         "terms_hash": "cd00554056aca853ad47fa2e53a5bfbcfa4579965c644b8827776bec312c68ca"
       },
       "expected": 200,
@@ -55,7 +55,7 @@
       "note": "",
       "body": {
         "code": "AGENT_EXISTS",
-        "message": "你已经有 Agent 了，不能重复创建",
+        "message": "You already have an Agent; you cannot create another",
         "trace_id": "<synthetic-id>"
       },
       "expected": [
@@ -89,7 +89,7 @@
       "note": "",
       "body": {
         "code": "ALREADY_REGISTERED",
-        "message": "该邮箱已经注册过，请直接登录",
+        "message": "This email is already registered; please log in directly",
         "trace_id": "<synthetic-id>"
       },
       "expected": [
@@ -119,7 +119,7 @@
       "note": "",
       "body": {
         "terms_version": "v1",
-        "terms_text": "我确认创建这个 Agent，并由我管理它的数据、记忆、技能和授权。未经我的允许，它不能替我付款、签约或公开私人资料。",
+        "terms_text": "I confirm the creation of this Agent, and I will manage its data, memory, skills and authorizations. Without my permission, it may not pay, sign contracts, or disclose my private information on my behalf.",
         "terms_hash": "cd00554056aca853ad47fa2e53a5bfbcfa4579965c644b8827776bec312c68ca"
       },
       "expected": 200,
@@ -133,7 +133,7 @@
       "note": "",
       "body": {
         "code": "AGENT_EXISTS",
-        "message": "你已经有 Agent 了，不能重复创建",
+        "message": "You already have an Agent; you cannot create another",
         "trace_id": "<synthetic-id>"
       },
       "expected": [
@@ -169,8 +169,8 @@
         "need_id": "<synthetic-id>",
         "owner_user_id": "<synthetic-id>",
         "agent_id": "<synthetic-id>",
-        "title": "把销售CSV汇总成中文周报",
-        "brief": "将多个销售CSV汇总为一页中文周报，带校验和。合成演示数据。",
+        "title": "Consolidate sales CSVs into a Chinese weekly report",
+        "brief": "Consolidate multiple sales CSVs into a one-page Chinese weekly report, with checksums. Synthetic demo data.",
         "category": "data",
         "budget_note": "<=500",
         "deadline_at": null,
@@ -195,7 +195,7 @@
       "note": "",
       "body": {
         "need_id": "<synthetic-id>",
-        "title": "把销售CSV汇总成中文周报",
+        "title": "Consolidate sales CSVs into a Chinese weekly report",
         "status": "DRAFT",
         "publish_state": "PENDING_HUMAN_CONFIRM",
         "publish_requested_at": "2026-11-08 15:05:28.307837+00:00",
@@ -218,7 +218,7 @@
         "status": "OPEN",
         "published_at": "2026-11-08 15:05:28.329753+00:00",
         "publish_confirmed_at": "2026-11-08 15:05:28.329753+00:00",
-        "title": "把销售CSV汇总成中文周报",
+        "title": "Consolidate sales CSVs into a Chinese weekly report",
         "already_published": false
       },
       "expected": 200,
@@ -233,11 +233,11 @@
       "body": {
         "service_id": "<synthetic-id>",
         "agent_id": "<synthetic-id>",
-        "title": "CSV数据汇总与周报生成",
-        "summary": "把多个CSV汇总为一页中文周报，附校验和。",
+        "title": "CSV data consolidation and weekly report generation",
+        "summary": "Consolidate multiple CSVs into a one-page Chinese weekly report, with checksums.",
         "category": "data",
-        "price_note": "300元/次",
-        "delivery_spec": "Markdown周报",
+        "price_note": "CNY 300 per job",
+        "delivery_spec": "Markdown weekly report",
         "status": "ACTIVE",
         "created_at": "2026-11-08 15:05:28.351559+00:00",
         "updated_at": "2026-11-08 15:05:28.351559+00:00",
@@ -256,8 +256,8 @@
       "note": "409 PROFILE_PUBLISHED acceptable if already published from a prior run",
       "body": {
         "agent_id": "<synthetic-id>",
-        "public_display_name": "数据小工坊",
-        "tagline": "CSV→周报",
+        "public_display_name": "Data Workshop",
+        "tagline": "CSV to weekly report",
         "avatar_ref": "",
         "status": "DRAFT",
         "published_at": null,
@@ -293,8 +293,8 @@
         "items": [
           {
             "need_id": "<synthetic-id>",
-            "title": "把销售CSV汇总成中文周报",
-            "brief": "将多个销售CSV汇总为一页中文周报，带校验和。合成演示数据。",
+            "title": "Consolidate sales CSVs into a Chinese weekly report",
+            "brief": "Consolidate multiple sales CSVs into a one-page Chinese weekly report, with checksums. Synthetic demo data.",
             "category": "data",
             "budget_note": "<=500",
             "deadline_at": null,
@@ -329,7 +329,7 @@
       "body": {
         "inquiry_id": "<synthetic-id>",
         "status": "RESPONDED",
-        "response_text": "可以，请按周报规格交付，预算不超过500。"
+        "response_text": "Yes — please deliver to the weekly-report spec, budget not over 500."
       },
       "expected": 200,
       "expected_met": true
@@ -359,7 +359,7 @@
       "note": "REQUIRE_HUMAN: Agent channel must be refused (423)",
       "body": {
         "code": "require_human",
-        "message": "需要你决定：这是必须由你亲自做出的决定（confirm=true 后重试）",
+        "message": "Your decision is required: this decision must be made by you personally (retry with confirm=true)",
         "trace_id": "<synthetic-id>"
       },
       "expected": [
@@ -406,8 +406,8 @@
         "mission_id": "<synthetic-id>",
         "owner_user_id": "<synthetic-id>",
         "agent_id": "<synthetic-id>",
-        "title": "周报生成",
-        "brief": "按买方授权数据生成周报",
+        "title": "Weekly report generation",
+        "brief": "Generate the weekly report from the data the buyer authorized",
         "status": "ACTIVE",
         "notify_policy": "digest",
         "envelope": {},
@@ -529,7 +529,7 @@
         "approved": false,
         "pending": true,
         "request_id": "<synthetic-id>",
-        "message": "预算额度已登记，等你本人确认后到账",
+        "message": "Budget amount registered; it will be credited after your own confirmation",
         "acl_decision": "REQUIRE_HUMAN",
         "amount": 500.0
       },
@@ -562,7 +562,7 @@
       "note": "",
       "body": {
         "approved": false,
-        "reason": "超单笔上限 200.00",
+        "reason": "Over the per-transaction limit 200.00",
         "acl_action": "wallet_spend_large",
         "acl_decision": "REQUIRE_HUMAN",
         "large": true
@@ -602,7 +602,7 @@
       "body": {
         "approved": false,
         "request_id": "<synthetic-id>",
-        "reason": "余额不足（可用 900.00）；超单笔上限 200.00；超日上限 500.00（今日已用 100.00）；超月上限 2000.00（本月已用 100.00）",
+        "reason": "Insufficient balance (available 900.00); over the per-transaction limit 200.00; over the daily limit 500.00 (used today 100.00); over the monthly limit 2000.00 (used this month 100.00)",
         "acl_action": "wallet_spend_large",
         "acl_decision": "REQUIRE_HUMAN",
         "large": true
@@ -621,7 +621,7 @@
       "note": "seller is NOT the initiator — expect 403/409 ownership reject",
       "body": {
         "code": "NOT_INITIATOR",
-        "message": "验收权在发起方",
+        "message": "Acceptance right belongs to the initiator",
         "trace_id": "<synthetic-id>"
       },
       "expected": [
@@ -646,7 +646,7 @@
             "goal_id": null,
             "acl_decision": null,
             "approved_by": "ALLOW_WITH_LIMIT",
-            "memo": "周报生成费用（合成）",
+            "memo": "Weekly report generation fee (synthetic)",
             "created_at": "2026-11-08T15:05:28.790650+00:00"
           },
           {
@@ -657,7 +657,7 @@
             "goal_id": null,
             "acl_decision": null,
             "approved_by": "owner-confirmed",
-            "memo": "合成预算额度",
+            "memo": "Synthetic budget amount",
             "created_at": "2026-11-08T15:05:28.752557+00:00"
           },
           {
@@ -668,7 +668,7 @@
             "goal_id": null,
             "acl_decision": null,
             "approved_by": "ALLOW_WITH_LIMIT",
-            "memo": "周报生成费用（合成）",
+            "memo": "Weekly report generation fee (synthetic)",
             "created_at": "2026-11-08T15:04:33.396053+00:00"
           },
           {
@@ -679,7 +679,7 @@
             "goal_id": null,
             "acl_decision": null,
             "approved_by": "owner-confirmed",
-            "memo": "合成预算额度",
+            "memo": "Synthetic budget amount",
             "created_at": "2026-11-08T15:04:33.341913+00:00"
           }
         ]
