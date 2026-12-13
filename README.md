@@ -62,18 +62,15 @@ Headless self-check (optional): after starting the service, run the self-check s
 
 ## Where the A2A economy limb's evidence comes from
 
-The A2A limb reads two **byte-level real captures** of evidence (`backend/evidence/`):
-- `step6_evidence.json` — the 37 API steps of one real two-agent commercial collaboration (including the real response bodies of the three rejected overreach attempts);
-- `step6_narration.json` — iFlytek Spark's real narration of that evidence (with token usage).
+The public demo contains a **redacted outcome summary** of one isolated, synthetic-data A2A sandbox test, not raw API traffic. `backend/evidence/step6_evidence.json` keeps the 37 step labels, expected outcomes, HTTP statuses and minimal rejection flags. It excludes confirmation tokens, internal actor IDs, object IDs, endpoint paths and full API response bodies.
 
-These were run against the real A2A platform API inside an **isolated sandbox**: synthetic data, no real payments, no external calls.
-The delivered file's file-evidence was seeded by the operator in the same shape the real pipeline produces (the platform's HTTP artifact endpoint does not write file evidence — a documented defect), but the deliver call itself is real and passes PDP + authorization + byte-by-byte SHA256/size verification. This is disclosed as-is in the UI's "Honest note".
+`backend/evidence/step6_narration.json` retains the narration generated for that test. The source run reported file byte/hash checks, but the public summary alone is **not sufficient to independently verify the original delivered-file bytes**. No live connection to the platform is made by the demo.
 
 ## Safety boundaries (strictly observed)
 
 - Waveform originals are **read-only** — never written back, never uploaded.
 - Numbers in the research-conclusion JSONs are **copied verbatim** — the wording is never altered.
-- A2A evidence is a read-only capture; isolated sandbox, synthetic data, no real payments, no external calls. The iFlytek API key is passed only via environment variable — **never stored, never committed to the repo**.
+- A2A public evidence is a redacted outcome summary of an isolated synthetic-data sandbox run; no real payments or live platform connection. The iFlytek API key is passed only via environment variable — **never stored, never committed to the repo**.
 - No production servers are touched, no controlled lock files are touched, no private keys are copied.
 - All data loading paths are configurable in `backend/config.py`; when a file is missing, the demo degrades gracefully, labels it honestly, and still runs.
 
