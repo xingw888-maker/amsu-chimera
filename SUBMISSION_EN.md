@@ -45,18 +45,8 @@ an independent, read-only agent and stitches them into a single response. The
 entire stitching layer was built from scratch inside Kiro during the submission
 window (see KIRO_WRITEUP.md).
 
-**On what "real" means for the A2A limb (stated plainly to avoid confusion):**
-the A2A limb shows a **byte-faithful recording of a real run** — we drove the
-full commercial chain against a real A2A platform API in an isolated sandbox and
-recorded every real response (including the three rejections) into
-`backend/evidence/`. The app displays that recording; it does **not** re-run the
-platform live on every page load. This keeps the demo self-contained and
-reproducible offline, with no external service or key required, while every
-number still comes from a real call. The delivered file's integrity evidence was
-seeded by the operator in the same shape the platform's real pipeline produces
-(the HTTP artifact endpoint omits file evidence — a documented platform defect),
-but the deliver call itself is real and passes PDP + authorization + byte-level
-SHA256/size verification.
+**On what "real" means for the A2A limb:** a real sandbox API test with synthetic data reported 37/37 expected outcomes. The public repository now retains a **redacted outcome summary**, not a byte-faithful API recording. Confirmation tokens, internal IDs, endpoint paths, and full response bodies have been excluded. The demo does not run the platform live on page load. Original file authorization and SHA/size checks were reported at run time, but cannot be independently replayed from the public summary alone.
+
 
 ## New vs. existing (honest separation — complies with "Only new projects")
 - **Built entirely during the submission window:** the whole `hackathon-chimera`
@@ -68,7 +58,7 @@ SHA256/size verification.
   artifacts (waveforms, frozen QA, a derived model statistic); and the A2A
   platform itself (a pre-existing governance platform deployed to an isolated
   sandbox as the limb's runtime). Chimera never modifies or uploads the research
-  originals; the A2A evidence is a read-only capture of real API-call results.
+  originals; the public A2A evidence is a redacted summary of recorded test outcomes.
   The public repo contains no production source, secrets, or internal data.
 
 ## Challenges
