@@ -205,11 +205,11 @@ _A2A_REJECTIONS = {
 
 
 def a2a_limb() -> dict:
-    """Surface the REAL A2A two-agent commerce run as a product limb.
+    """Display a redacted outcome summary from the sandbox A2A run.
 
-    Reads the captured evidence (step6_evidence.json) + the real iFlytek Spark
+    Reads the redacted public summary (step6_evidence.json) + iFlytek Spark
     narration (step6_narration.json) read-only. Every scene carries the real
-    HTTP status from the live API. Rejections (423 / 403 / approved=false) are
+    HTTP status recorded in the sandbox. Rejections (423 / 403 / approved=false) are
     shown as correct behaviour -- the honest point of the whole app.
     """
     result = {
@@ -220,10 +220,10 @@ def a2a_limb() -> dict:
         "narration": None,
         "status": None,
         "honest_note": (
-            "This limb shows a **byte-level recording of one real run** (recorded); it does not re-run live against the A2A platform on every refresh."
-            " It ran in an isolated sandbox with synthetic data, no real payments, and no external calls. The delivered file's integrity evidence was seeded by the operator in the same shape the platform's real pipeline produces"
-            " (the HTTP artifact endpoint omits file evidence — a documented platform defect); the deliver call itself is real and passes "
-            "PDP + authorization + byte-level SHA256/size verification."
+            "This limb shows a **redacted summary** of a sandbox A2A run, not raw API responses or a live replay."
+            " It ran in an isolated sandbox with synthetic data and no real payments. Sensitive response bodies, tokens and identifiers are removed. The public summary cannot independently reverify file bytes; the original run reported file-evidence seeded by the operator"
+            " (a documented sandbox-test limitation); the original deliver call was reported to pass "
+            "authorization and file integrity checks."
         ),
         "evidence": {"source": None, "available": False},
     }
@@ -248,18 +248,17 @@ def a2a_limb() -> dict:
     # Disclosure scope: the served API exposes only the evidence-bearing delivered-file
     # SHA256; internal agent / collaboration / artifact UUIDs are not broadcast (they are
     # platform-internal identifiers with no proving value for judges).
-    _actors_raw = ev.get("actors", {}) or {}
-    _actors_public = {"delivered_sha256": _actors_raw.get("delivered_sha256")}
+    _actors_public = {}  # Never expose original sandbox actor or artifact identifiers.
     result["evidence"] = {
         "source": "backend/evidence/step6_evidence.json",  # repo-relative, no local path
-        "capture_mode": "recorded (byte-faithful capture of a live run; NOT re-run live each view)",
+        "capture_mode": "recorded sandbox outcomes (redacted public summary; NOT a byte-faithful capture)",
         "available": True,
-        "sha_faithful": True,
+        "sha_faithful": False,
         "steps_total": total,
         "steps_met": met,
         "generated_utc": ev.get("generated_at"),
         "actors": _actors_public,
-        "note": "byte-faithful capture of a live two-agent commerce run",
+        "note": "redacted public summary: no raw API responses or identifiers",
     }
 
     rejections_ok = 0
