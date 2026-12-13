@@ -33,7 +33,7 @@ R05_QA_TIMING_V4 = Path(
     os.environ.get("AMSU_R05_QA_TIMING", _LOCAL / "R05_PROBE_QA_TIMING_V4.json")
 )
 
-# --- A2A economy limb evidence (real, captured from the isolated sandbox) --
+# --- A2A economy limb: redacted public summary of an isolated sandbox run ---
 # These are the byte-faithful results of a REAL two-agent commerce run against
 # the live A2A platform API in an isolated sandbox (synthetic data, no real
 # money, no external calls). The limb reads them read-only, same as every other
