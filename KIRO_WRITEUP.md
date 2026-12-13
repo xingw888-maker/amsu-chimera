@@ -29,7 +29,7 @@ Kiro used its file tools to write the backend (app.py / limbs.py / config.py) an
 The A2A economy limb is not a mock. Kiro did this real work:
 - **Read the existing A2A platform source** (auth/agent/market/collab/wallet/missions routes + the PDP wiring table) and reconstructed the real commercial-collaboration contract from the source instead of guessing the API;
 - **Wrote the driver script** (`s6_commerce.py`) and ran the full commercial chain against the real platform API inside an **isolated sandbox**: buyer posts a need → seller takes the job → delivers a real file → buyer accepts — and deliberately triggered three overreach attempts;
-- **Ran it and captured the evidence**: 37/37 steps green; the three overreach attempts rejected on the spot by the platform's ACL/PDP (423 / approved=false / 403), with results written byte-for-byte into `backend/evidence/step6_evidence.json`;
+- **Ran it and captured the evidence**: 37/37 steps green; the three overreach attempts rejected on the spot by the platform's ACL/PDP (423 / approved=false / 403), with a **redacted public summary** of those outcomes in `backend/evidence/step6_evidence.json` (the original API response bodies are not distributed);
 - **Connected iFlytek Spark** to generate the narration (`s6_narrate.py`), with the prompt locked to "restate verified facts only"; in testing it described the rejected steps honestly as "the guardrail working as designed", without inflation;
 - **Wired the evidence into the frontend**: `a2a_limb()` in `limbs.py` reads the evidence and renders the 12 scenes + the evidence drawer + the iFlytek narration.
 This stretch turned a real governance platform's "safe rejections" into a demonstrable product pitch.
@@ -46,7 +46,7 @@ Kiro proactively identified Kiroween's hard gates (a root-level `/.kiro`, it mus
 
 **Pre-existing results referenced as read-only data sources / runtime bases (not modified by this project, and their source is not included in this repo)**:
 - R05 seismic waveform originals, R05 frozen QA, G8 meteorological-lag model statistics — read-only references, verified live, never rewritten or uploaded;
-- The A2A governance platform — a pre-existing platform, deployed into an **isolated sandbox** as the A2A limb's runtime base. This repo **contains none of that platform's production source, keys, or internal data**; the two JSONs in `backend/evidence/` are **read-only captures** of real calls to that platform's API (synthetic data; temporary session tokens redacted).
+- The A2A governance platform — a pre-existing platform, deployed into an **isolated sandbox** as the A2A limb's runtime base. This repo does not contain the A2A platform source. Public `backend/evidence/` contains only **redacted test outcomes** and generated narration. It does not preserve raw API response bodies or confirmation tokens. The historic original capture is not part of the present main-branch file.
 
 In other words: the integration application itself is new; the scientific conclusions and the governance platform it integrates are pre-existing, read-only, and disclosed as such.
 
